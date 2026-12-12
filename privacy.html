@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — FeedFix</title>
+<meta name="description" content="What this app reads from Shopify and from Google Merchant Center, why, where it is stored, how long it is kept, and how to disconnect it.">
+<link rel="canonical" href="https://feedfix.romain-ai.com/privacy.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy">
+<meta property="og:url" content="https://feedfix.romain-ai.com/privacy.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <span class="brand">FeedFix</span>
+  <nav><a href="index.html">Home</a><a href="terms.html">Terms</a></nav>
+</header>
+<main class="legal">
+  <p class="badge">Effective 12 December 2026</p>
+  <h1>Privacy Policy</h1>
+  <p>This policy explains what FeedFix (the "app" and the "Service") accesses, why, where it is stored, and what you can do about it. It is written to match what the app actually does.</p>
+
+  <h2>1. Who we are</h2>
+  <p>FeedFix is operated by FeedFix Independent Developer ("we", "us"). Contact: <a href="mailto:tanlun678@gmail.com">tanlun678@gmail.com</a>.</p>
+
+  <h2>2. What we access in your Shopify store</h2>
+  <p>When you install the app you approve scopes for reading and writing products. In this version we read product and variant data (title, description, vendor, price, barcode, images) and, when you confirm a fix, write back to those same product fields.</p>
+  <p>We do not request Shopify protected customer data. We never see shopper names, email addresses, phone numbers, shipping addresses or order history. We do not read your theme, your other apps, or your payment settings.</p>
+
+  <h2>3. What we access from Google</h2>
+  <p>FeedFix connects to the Google Merchant API using OAuth, with a single scope: <code>https://www.googleapis.com/auth/content</code>. With your authorisation this gives us access to the Merchant Center account you choose, and we use it to read:</p>
+  <ul>
+    <li>your product and feed data for that account, including product identifiers, titles, brands, prices and image links;</li>
+    <li>the processing status of each product, including item-level issues and their official issue codes;</li>
+    <li>account-level issues and account settings needed to explain a rejection.</li>
+  </ul>
+  <p>Access is read-only in this version: we do not create, modify or delete anything in your Merchant Center account. We do not request access to Gmail, Google Drive, Google Calendar, Google Analytics or any other Google service, and we never receive data about the shoppers who see your ads.</p>
+
+  <h2>4. What we use it for</h2>
+  <ul>
+    <li>To show you which of your own products are disapproved or demoted, and why.</li>
+    <li>To prepare and, when you confirm it, apply a repair to your own product data in Shopify.</li>
+    <li>To keep a snapshot of the previous values so a change can be rolled back.</li>
+    <li>To answer your support questions and keep the Service secure.</li>
+  </ul>
+  <p>We do not use this data to build advertising or marketing profiles, we do not use it for credit or lending decisions, and we do not sell or rent it to anyone.</p>
+
+  <h2>5. Google API Services User Data Policy — Limited Use</h2>
+  <p>FeedFix's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+  <p>In plain terms: we use Google user data only to provide the feature you asked for, we do not transfer it to third parties except as needed to run the Service or as required by law, we do not use it for advertising, and no human reads it except when you ask for support, when we investigate a security issue, or when the law requires it.</p>
+
+  <h2>6. Where it is stored, and for how long</h2>
+  <p>Product status data and fix snapshots are stored in our own database on Cloudflare infrastructure, hosted in the United States and the European Union. Google OAuth tokens are stored encrypted; they are never written to logs.</p>
+  <ul>
+    <li><strong>Product and issue cache:</strong> refreshed while the app is installed, and deleted within 30 days of uninstall.</li>
+    <li><strong>Fix snapshots:</strong> kept for 90 days so you can roll back, then deleted.</li>
+    <li><strong>Account record and tokens:</strong> kept until you uninstall or disconnect, then deleted within 30 days.</li>
+  </ul>
+
+  <h2>7. Service providers</h2>
+  <ul>
+    <li><strong>Cloudflare</strong> hosts the application and database.</li>
+    <li><strong>Shopify</strong> provides the app platform and store data under its own terms.</li>
+    <li><strong>Google</strong> provides the Merchant Center data you authorise, under Google's terms.</li>
+  </ul>
+  <p>We share data with them only as needed to run the Service.</p>
+
+  <h2>8. How to disconnect and delete</h2>
+  <ul>
+    <li><strong>In FeedFix:</strong> open the app settings and choose "Disconnect Google". This revokes our stored token and stops all synchronisation.</li>
+    <li><strong>In your Google Account:</strong> open <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>, find FeedFix and remove access. This takes effect immediately.</li>
+    <li><strong>Uninstall:</strong> removing the app from your Shopify admin ends the Service; we delete your stored data as described above.</li>
+    <li><strong>Ask us:</strong> email <a href="mailto:tanlun678@gmail.com">tanlun678@gmail.com</a> and we will delete what we hold for your store, usually within 30 days and always within the period the law allows.</li>
+  </ul>
+
+  <h2>9. Your rights</h2>
+  <p>You can ask for a copy of the data we hold about your store, ask us to correct it, or ask us to erase it. Under the GDPR, UK GDPR, CCPA and similar laws we respond within 30 days, and within 45 days for California requests. Email <a href="mailto:tanlun678@gmail.com">tanlun678@gmail.com</a>.</p>
+
+  <h2>10. Security</h2>
+  <p>Data is encrypted in transit. Access tokens are encrypted at rest and are not logged. Staff access is limited to what a support or security case requires.</p>
+
+  <h2>11. Children</h2>
+  <p>The Service is a business tool and is not directed at children under 16. We do not knowingly collect their data.</p>
+
+  <h2>12. Changes</h2>
+  <p>If we change this policy in a way that matters, we update the effective date above and, for paying customers, send a short email before the change takes effect.</p>
+
+  <h2>13. Contact</h2>
+  <p><a href="mailto:tanlun678@gmail.com">tanlun678@gmail.com</a></p>
+</main>
+<footer><p><a href="index.html">Home</a> · <a href="terms.html">Terms</a></p></footer>
+</body>
+</html>
