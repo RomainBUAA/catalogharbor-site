@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeedFix — Find and fix Google Shopping disapprovals in Shopify</title>
+<meta name="description" content="FeedFix is a Shopify app that reads your Merchant Center product status through the Google Merchant API, groups disapprovals by issue code, and fixes five data-level problems in your Shopify product data with a snapshot and one-click rollback.">
+<link rel="canonical" href="https://feedfix.romain-ai.com/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FeedFix — Google Shopping disapproval repair for Shopify">
+<meta property="og:description" content="Read-only diagnosis of Merchant Center disapprovals, five data-level fixes written back to Shopify product data, snapshot and one-click rollback. Free diagnostic plan.">
+<meta property="og:url" content="https://feedfix.romain-ai.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FeedFix",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Shopify admin (embedded app)",
+  "description": "Shopify app that diagnoses Google Merchant Center product disapprovals via the Google Merchant API and repairs five data-level feed problems in Shopify product data, with snapshot and rollback.",
+  "offers": [
+    {"@type": "Offer", "name": "Free Diagnostic", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Starter Repair", "price": "29", "priceCurrency": "USD"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <span class="brand">FeedFix</span>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#fixes">What it fixes</a>
+    <a href="#pricing">Pricing</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Google Shopping disapprovals, sorted and fixed</h1>
+    <p class="sub">FeedFix is a Shopify app for merchants whose products get disapproved in Google Merchant Center. It reads your product status with the Google Merchant API, groups the problems by issue code, and repairs five data-level mistakes in your Shopify product data. Every write is snapshotted and can be rolled back in one click.</p>
+    <a class="cta" href="mailto:tanlun678@gmail.com?subject=FeedFix%20early%20access">Request early access</a>
+    <p class="note">Free diagnostic plan. Read-only until you approve a fix. English UI.</p>
+  </section>
+
+  <section class="shot">
+    <!-- Screenshot slot: 1280x800. Replace with the real admin screen before launch. -->
+    <div class="shot-slot" role="img" aria-label="FeedFix admin screen showing a disapproval health score, issues grouped by code, and a preview diff before applying a fix">
+      <span>Screenshot slot 1280×800 — disapproval list and preview diff</span>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Connect Google read-only.</strong> You authorise FeedFix for the Merchant API <code>content</code> scope and pick your Merchant Center account. We read product statuses and item-level issues. Nothing is written to Google.</li>
+      <li><strong>See one list, not a warning per product.</strong> Products are grouped by issue code, with a health score for the store and a clear split between issues you can fix in the feed and policy problems that only a human can resolve.</li>
+      <li><strong>Preview, then fix in Shopify.</strong> For the five data-level problems below, FeedFix shows a before/after diff and, if you confirm, rewrites the product record in your Shopify store.</li>
+      <li><strong>Snapshot and rollback.</strong> Every change stores the previous values first. One product or a whole batch can be restored to exactly what it was.</li>
+    </ol>
+    <p class="fine">The official Google &amp; YouTube sales channel keeps managing your feed. FeedFix does not create, take over or overwrite its data sources; it repairs the Shopify product data that the channel reads from.</p>
+  </section>
+
+  <section id="fixes">
+    <h2>What it fixes</h2>
+    <div class="grid">
+      <article>
+        <h3>Missing or invalid GTIN</h3>
+        <p>Finds items flagged for a missing or invalid GTIN and corrects the identifier fields, including the <code>identifier_exists</code> case.</p>
+      </article>
+      <article>
+        <h3>Titles that break the rules</h3>
+        <p>Titles over 150 characters, all-caps titles and promotional wording are rewritten into a plain product title.</p>
+      </article>
+      <article>
+        <h3>Missing brand</h3>
+        <p>Fills a missing brand attribute from the vendor field, or a neutral default when the vendor is empty.</p>
+      </article>
+      <article>
+        <h3>Price mismatch</h3>
+        <p>Locates products whose price or currency in Merchant Center no longer matches Shopify, so the two can be brought back in line.</p>
+      </article>
+      <article>
+        <h3>Broken or low-quality images</h3>
+        <p>Detects image URLs that return an error or a too-small image, and points to the replacement you should upload.</p>
+      </article>
+      <article>
+        <h3>Policy problems: explained, not automated</h3>
+        <p>Account-level and policy warnings are shown with the official reason and a step-by-step checklist. FeedFix never claims to lift a suspension automatically.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>What it does not do</h2>
+    <ul class="steps">
+      <li><strong>No feed replacement.</strong> It does not create a competing primary feed and never overwrites the data source owned by the Google &amp; YouTube channel.</li>
+      <li><strong>No customer data.</strong> It does not request Shopify protected customer data, so it never sees shopper names, emails, addresses or orders.</li>
+      <li><strong>No magic unban.</strong> Misrepresentation and account suspensions are outside what any feed tool can fix. FeedFix shows the reason and a checklist.</li>
+      <li><strong>No Google writes.</strong> The Google side is read-only in this version.</li>
+    </ul>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free Diagnostic</h3>
+        <p class="price">$0 <span>/ month</span></p>
+        <p class="per">Read-only. Forever free.</p>
+        <ul>
+          <li>Merchant Center connection</li>
+          <li>Disapproval health score</li>
+          <li>Issues grouped by code</li>
+          <li>Policy checklist links</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <h3>Starter Repair</h3>
+        <p class="price">$29 <span>/ month</span></p>
+        <p class="per">Up to 1,000 SKUs.</p>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Five one-click fixes</li>
+          <li>Preview diff before writing</li>
+          <li>Snapshot and one-click rollback</li>
+          <li>15-minute issue refresh</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Billed through Shopify App Pricing in US dollars, monthly until cancelled. Unused capacity does not roll over. Prices shown apply to new subscriptions.</p>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Does FeedFix replace the Google &amp; YouTube channel?</summary>
+      <p>No. The official channel keeps owning your feed. FeedFix reads your Merchant Center status and repairs the Shopify product data that the channel syncs from, so there is one source of truth and no competing feed to get out of step.</p>
+    </details>
+    <details>
+      <summary>What Google data do you access?</summary>
+      <p>With your authorisation, the Merchant API <code>content</code> scope lets us read your Merchant Center product data, product statuses, item-level issues and account-level issues. It is read-only. We do not request Gmail, Drive, Calendar or any other Google service, and we do not touch shopper data.</p>
+    </details>
+    <details>
+      <summary>Can I undo a fix?</summary>
+      <p>Yes. Before any write we store the previous values, and rollback restores them exactly. You can roll back a single product or a whole batch.</p>
+    </details>
+    <details>
+      <summary>Does it fix a suspended Merchant Center account?</summary>
+      <p>No tool can promise that. Account-level and misrepresentation warnings are shown with the official reason and a checklist, and you handle them with Google directly.</p>
+    </details>
+    <details>
+      <summary>How do I uninstall and delete my data?</summary>
+      <p>Uninstall from the Shopify admin. That removes the app and triggers deletion of your stored authorisation and caches as described in the <a href="privacy.html">Privacy Policy</a>. You can also email us to have everything removed sooner.</p>
+    </details>
+  </section>
+
+  <section class="contact">
+    <h2>Contact</h2>
+    <p>Questions, early access or a data request: <a href="mailto:tanlun678@gmail.com">tanlun678@gmail.com</a>.</p>
+    <p class="fine">Read the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>FeedFix · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+  <p class="fine">Not affiliated with Google LLC, Shopify Inc., or their subsidiaries. Google Shopping, Merchant Center and Shopify are trademarks of their owners and are named only to describe compatibility.</p>
+</footer>
+</body>
+</html>
