@@ -48,3 +48,36 @@ footer p{margin:6px 0}
 .legal ul{padding-left:20px}
 .badge{display:inline-block;font-size:12px;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:2px 10px;margin-bottom:8px}
 @media(max-width:600px){h1{font-size:30px}section{padding:32px 0}}
+
+/* Offline audit and example preview, matching the existing dark palette. */
+section[id]{scroll-margin-top:100px}
+.cta.secondary{background:transparent;border:1px solid var(--line);margin-left:10px}
+.text-link{display:inline-block;margin-top:14px;font-weight:600}
+.start-options article p + p{margin-top:12px}
+.example-label{color:var(--ok);font-size:14px;font-weight:600;margin:0 0 10px}
+.audit-summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:22px 0}
+.scan-meta{color:var(--muted);margin:0 0 14px}
+.findings{margin:0;padding-left:20px;color:var(--muted)}
+.findings li{margin:8px 0}
+.findings strong{color:var(--text)}
+code{font-size:.9em;overflow-wrap:anywhere}
+.diff-heading{margin-top:28px}
+.diff-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.csv-diff{width:100%;min-width:640px;border-collapse:collapse;text-align:left;font-size:14px}
+.csv-diff caption{text-align:left;color:var(--muted);padding:14px 16px;font-size:13px}
+.csv-diff th,.csv-diff td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}
+.csv-diff thead th{color:var(--muted);font-size:13px}
+.csv-diff tbody th{width:27%;font-weight:500}
+.csv-diff td strong{color:var(--ok);font-weight:500}
+.safety-note{border-left:3px solid var(--ok);padding:8px 14px;color:var(--text);font-size:14px}
+a:focus-visible,.diff-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:600px){
+  header.nav{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 20px}
+  header.nav nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+  header.nav nav a{margin-left:0}
+  section[id]{scroll-margin-top:140px}
+  .cta{display:block;text-align:center}
+  .cta.secondary{margin-left:0;margin-top:12px}
+  .audit-summary{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

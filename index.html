@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CatalogHarbor — Google Shopping disapproval diagnosis and repair for Shopify</title>
-<meta name="description" content="Find out why Google rejects or demotes your products, fix the five common data problems in one click, and see every change before it is applied. Free diagnostic plan.">
+<meta name="description" content="Find out why Google rejects or demotes your products, fix the five common data problems in one click, and see every change before it is applied. Free offline public catalog audit with no store login, plus a Shopify app with preview and rollback.">
 <link rel="canonical" href="https://catalogharbor.romain-ai.com/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
@@ -43,7 +43,9 @@
 <header class="nav">
   <span class="brand">CatalogHarbor</span>
   <nav>
-    <a href="#features">Features</a>
+    <a href="#start">Free offline audit</a>
+    <a href="#sample">Sample report</a>
+    <a href="#features">App features</a>
     <a href="#how">How it works</a>
     <a href="privacy.html">Privacy</a>
   </nav>
@@ -52,13 +54,61 @@
 <main>
   <section class="hero">
     <h1>Find out why your products are rejected, then fix them</h1>
-    <p class="sub">A Shopify app for merchants whose products get disapproved or demoted in Google Merchant Center. It reads your product status, groups the problems by issue code, and repairs the common data mistakes in one click.</p>
-    <a class="cta" href="mailto:tanlun678@gmail.com?subject=CatalogHarbor%20early%20access">Get early access</a>
-    <p class="note">Free diagnostic. Nothing is written until you approve it.</p>
+    <p class="sub">Start with a free audit of your public Shopify catalog, no store login required. Or use the Shopify app to diagnose Google Merchant Center disapprovals, preview fixes, and roll them back.</p>
+    <a class="cta" href="mailto:tanlun678@gmail.com?subject=Free%20Offline%20Catalog%20Audit%20Request">Request a free offline audit</a>
+    <a class="cta secondary" href="mailto:tanlun678@gmail.com?subject=CatalogHarbor%20early%20access">Get early access</a>
+    <p class="note">Free diagnostic. No store access needed for the offline audit. Nothing is written until you approve it.</p>
+  </section>
+
+  <section id="start" aria-labelledby="start-heading">
+    <h2 id="start-heading">Two ways to start</h2>
+    <div class="grid start-options">
+      <article>
+        <h3>Free Offline Audit (no store login required)</h3>
+        <p>Send us your public store URL by email. Receive a public catalog audit report and a non-destructive Shopify CSV preview, emailed free. No Shopify authorization or Merchant Center access needed.</p>
+        <a class="text-link" href="#sample">See an example report &amp; CSV diff →</a>
+      </article>
+      <article>
+        <h3>Shopify App ($29/mo Starter Repair)</h3>
+        <p>Read-only Merchant Center diagnosis, one-click fixes &amp; rollback. Review every change before you approve it.</p>
+        <p class="fine">For up to 1,000 products, billed through Shopify. The diagnostic plan is free.</p>
+        <a class="text-link" href="mailto:tanlun678@gmail.com?subject=CatalogHarbor%20early%20access">Get early access →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="sample" aria-labelledby="sample-heading">
+    <p class="example-label">Anonymized example output</p>
+    <h2 id="sample-heading">Sample Offline Audit &amp; Non-Destructive CSV Diff (Example)</h2>
+    <p class="note">Illustrative findings and edits, not a customer result. An offline audit flags public catalog data; Merchant Center account-specific issues need the app's read-only diagnosis.</p>
+    <article class="audit-summary">
+      <h3>Example Catalog Health Summary</h3>
+      <p class="scan-meta">Public catalog scan · 120 products / 340 variants</p>
+      <ul class="findings">
+        <li><strong>14</strong> titles longer than 150 characters</li>
+        <li><strong>22</strong> invalid compare-at prices less than or equal to the selling price</li>
+        <li><strong>6</strong> images below 500px</li>
+        <li><strong>Missing GTINs:</strong> review identifier requirements. Only genuinely identifier-free products should use <code>identifier_exists=no</code>; include brand/MPN where applicable. Never invent a GTIN.</li>
+      </ul>
+    </article>
+    <h3 class="diff-heading">Non-Destructive Shopify CSV Diff Preview</h3>
+    <p class="note" id="diff-help">Example fields shown below. On a small screen, swipe the table to compare before and after. Review the emailed CSV before importing anything.</p>
+    <div class="diff-scroll" role="region" aria-label="Example CSV before and after comparison" aria-describedby="diff-help" tabindex="0">
+      <table class="csv-diff">
+        <caption>Two example edits. Selling prices, SKUs and inventory stay unchanged.</caption>
+        <thead><tr><th scope="col">Example / field</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Protected fields</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Shorten title<br><code>Title</code></th><td>176 characters</td><td>138 characters</td><td>Price: <strong>Unchanged</strong><br>SKU: <strong>Unchanged</strong><br>Inventory: <strong>Unchanged</strong></td></tr>
+          <tr><th scope="row">Clear invalid sale comparison<br><code>Variant Compare At Price</code></th><td>$45.00<br><span class="fine">≤ $52.00 selling price</span></td><td>Empty</td><td>Variant Price: <strong>$52.00 · Unchanged</strong><br>SKU: <strong>Unchanged</strong><br>Inventory: <strong>Unchanged</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="safety-note">Non-destructive by design: never touches selling prices, SKUs, inventory counts, or your official Google &amp; YouTube channel feed source.</p>
+    <a class="cta" href="mailto:tanlun678@gmail.com?subject=Free%20Offline%20Catalog%20Audit%20Request">Request a free offline audit</a>
   </section>
 
   <section id="features">
-    <h2>Three things it does</h2>
+    <h2>What the Shopify app does</h2>
     <div class="grid">
       <article>
         <h3>1. Diagnose the rejection</h3>
@@ -76,7 +126,7 @@
   </section>
 
   <section id="how">
-    <h2>How it works</h2>
+    <h2>How the Shopify app works</h2>
     <ol class="steps">
       <li><strong>Authorise Google read-only.</strong> You grant the Merchant API content scope and pick your Merchant Center account. CatalogHarbor reads product statuses and item-level issues; it does not write to Google.</li>
       <li><strong>Review the list.</strong> Products are grouped by issue code, so one warning does not hide the next one.</li>
