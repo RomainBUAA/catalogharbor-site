@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Google Merchant Center Feed Fixes: A Safe CSV Checklist | CatalogHarbor</title>
+<meta name="description" content="Troubleshoot long titles, missing GTIN or MPN, thin descriptions and image issues in Shopify Google Merchant Center feeds. Audit safely without changing prices, SKUs or inventory.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide{max-width:900px;overflow-wrap:anywhere}.guide .intro{color:var(--muted);font-size:18px}.guide h3{margin-top:24px}.guide li{margin:9px 0}.guide pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:16px;border:1px solid var(--line);border-radius:10px}.guide .issue{padding:4px 0 16px}.guide .issue p{color:var(--muted)}.guide .csv-diff tbody th{width:20%}.guide .contents{padding-left:22px}.guide .contents a{display:inline-block;padding:3px 0}.guide .updated{color:var(--muted);font-size:14px}header.nav nav{display:flex;flex-wrap:wrap;gap:8px 16px}header.nav nav a{margin-left:0}.guide table code{white-space:normal}@media(max-width:600px){.guide h2{font-size:24px}.guide h1{font-size:30px}.guide .intro{font-size:17px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html#article",
+      "headline": "Shopify Google Merchant Center Feed Fixes: A Safe CSV Checklist",
+      "description": "A non-destructive checklist for title, identifier, description and image issues in Shopify product feeds.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "CatalogHarbor", "url": "https://catalogharbor.romain-ai.com/"},
+      "publisher": {"@type": "Organization", "name": "CatalogHarbor", "url": "https://catalogharbor.romain-ai.com/"},
+      "mainEntityOfPage": "https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html"
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html#howto",
+      "name": "Audit and safely repair a Shopify Google Merchant Center product feed",
+      "description": "Identify the affected products, preserve an export, review targeted edits and verify the official channel after a small approved update.",
+      "step": [
+        {"@type": "HowToStep", "name": "Identify the issue", "text": "Record the exact Merchant Center issue and affected variant, then compare the submitted data with the product page.", "url": "https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html#issues"},
+        {"@type": "HowToStep", "name": "Preserve a backup and protected fields", "text": "Keep the original CSV and protect prices, SKUs, inventory, Handles and the official Google & YouTube feed source. Never invent a GTIN.", "url": "https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html#safe-rules"},
+        {"@type": "HowToStep", "name": "Review targeted corrections", "text": "Use the checklist to prepare a before/after diff. Leave unknown identifiers for manual review and test any approved import on a small sample.", "url": "https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html#checklist"},
+        {"@type": "HowToStep", "name": "Verify the submitted feed", "text": "After the official channel syncs, inspect the affected items in Merchant Center. Confirm protected fields are unchanged and retain a rollback copy; approval is not guaranteed.", "url": "https://catalogharbor.romain-ai.com/guides/shopify-google-merchant-center-feed-fixes.html#example"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">CatalogHarbor</a>
+  <nav aria-label="Main navigation"><a href="/#sample">Sample report</a><a href="#free-audit">Free offline audit</a><a href="/privacy.html">Privacy</a></nav>
+</header>
+<main class="guide">
+<article>
+  <section class="hero">
+    <p class="updated">Shopify feed troubleshooting · Updated <time datetime="2026-12-16">December 16, 2026</time></p>
+    <h1>Shopify Google Merchant Center feed fixes, without risky bulk edits</h1>
+    <p class="intro">Start with the exact issue in Merchant Center, trace it back to the affected Shopify product or variant, and change only the field you can verify. This guide covers four common catalog checks and a safe way to review a repair CSV before importing it.</p>
+    <p>A public catalog audit can spot visible data problems. It cannot see every account warning, policy decision or feed mapping inside Merchant Center. Fixing a field does not guarantee approval, ranking or sales.</p>
+    <nav aria-label="In this guide"><ol class="contents"><li><a href="#issues">Four common feed issues</a></li><li><a href="#safe-rules">Non-destructive CSV rules</a></li><li><a href="#checklist">Copyable audit checklist</a></li><li><a href="#example">Anonymized before/after example</a></li><li><a href="#free-audit">Free no-login offline diagnostic</a></li></ol></nav>
+  </section>
+  <section id="issues">
+    <h2>4 Most Common Shopify → Google Merchant Center Feed Issues</h2>
+    <p>For each affected item, save the issue text, item ID, country and variant URL. Compare the live product page with the data submitted by the official Google &amp; YouTube app. A product export and a submitted Google feed are different formats; check the channel mapping before changing either.</p>
+    <div class="issue">
+      <h3>1. Title longer than 150 characters</h3>
+      <p>Google's product title limit is 150 characters. Long Shopify titles may exceed that limit in the submitted feed. Count the actual submitted title, including spaces, and check for repeated keywords, promotional claims and unnecessary capitals.</p>
+      <ul><li>Keep the accurate product name and essential attributes, such as brand, material, size or color where relevant.</li><li>Remove repetition without changing what the item is. Do not truncate blindly if that would drop the variant or pack quantity.</li><li>Review the storefront impact before editing Shopify's <code>Title</code>; a feed-specific mapping may be preferable when supported by your existing setup.</li></ul>
+    </div>
+    <div class="issue">
+      <h3>2. Missing GTIN or MPN</h3>
+      <p>Check whether the manufacturer assigned a barcode to this exact variant. A GTIN is a genuine product identifier, not a number to generate for a feed. An internal SKU is not automatically a GTIN or manufacturer part number (MPN).</p>
+      <ul><li>Use the manufacturer or packaging as the source of truth. Preserve leading zeroes and verify the variant, length and check digit of any supplied GTIN.</li><li>If no GTIN was assigned, supply the genuine brand and manufacturer-assigned MPN where applicable. Never substitute an invented number.</li><li>In this workflow, use <code>identifier_exists=no</code> only for genuinely barcode-free own-brand or custom products after confirming the absence of manufacturer-assigned identifiers. Being handmade or own-brand alone is not enough. Do not use it to bypass a missing known barcode.</li><li>If provenance is uncertain, mark the item for manual review rather than importing a guessed identifier. Confirm how your existing channel exposes this feed attribute; it is not a universal Shopify CSV column.</li></ul>
+    </div>
+    <div class="issue">
+      <h3>3. Blank or thin descriptions</h3>
+      <p>An empty description or one that only repeats the title gives Google and shoppers little information. Check the submitted <code>description</code> as well as Shopify's <code>Body (HTML)</code>; channel transformations can affect the result.</p>
+      <ul><li>Add factual material, dimensions, intended use and included contents from verified product information.</li><li>Keep text consistent with the landing page. Remove unrelated links, promotional boilerplate and unsupported claims.</li><li>Preview existing HTML and formatting. Missing specifications should become questions for the merchant, not generated facts.</li></ul>
+    </div>
+    <div class="issue">
+      <h3>4. Missing image alt text &amp; broken image URLs</h3>
+      <p>These are separate checks. Missing Shopify <code>Image Alt Text</code> is an accessibility and storefront quality issue; it is not itself a Google feed <code>image_link</code> rejection. Broken or inaccessible submitted image URLs can prevent Google from processing the product image.</p>
+      <ul><li>Open the submitted image URL without a store login. Confirm it returns a usable product image, rather than a broken link, expired URL or HTML page.</li><li>Check the correct variant image, sufficient resolution and Google's current image requirements. A successful browser load alone does not prove Google can fetch it.</li><li>Use short, accurate alt text describing the visible product. Repair a URL only after verifying the replacement and its product association; do not delete or reorder the gallery in bulk.</li></ul>
+    </div>
+  </section>
+  <section id="safe-rules">
+    <h2>Safe Non-Destructive CSV Repair Rules</h2>
+    <p class="safety-note">Do not change <code>Variant Price</code>, <code>Variant SKU</code>, <code>Inventory</code> or <code>Handle</code>. Do not replace the official Google &amp; YouTube app feed source. Never invent a GTIN.</p>
+    <ol class="steps"><li><strong>Export and preserve.</strong> Keep a timestamped original export, unchanged, plus a separate proposed repair file. Preserve encoding, quoting, variant associations and identifier leading zeroes.</li><li><strong>Limit the edit list.</strong> Make a field-level before/after diff. Leave protected columns unchanged; exclude unsupported fields only according to Shopify's import rules. Blank cells can erase data, and importing selected columns can have side effects.</li><li><strong>Get review before any write.</strong> An offline report does not authorize an import. Review ambiguous mappings and identifier exceptions with the merchant. Do not include store credentials or customer/order data in an audit request.</li><li><strong>Test a small approved sample.</strong> Use the importer preview and a backed-up sample before a bulk change. Verify prices, SKUs, inventory and Handles again afterward; retain the original export for rollback.</li><li><strong>Check the official channel.</strong> Let the existing source sync, then inspect the affected items and issue status. Processing can take time. Account or policy issues may need separate work in Merchant Center.</li></ol>
+  </section>
+  <section id="checklist">
+    <h2>Quick Copyable Audit &amp; Fix Checklist Table</h2>
+    <p id="table-help">Copy this checklist into your audit notes. On small screens, scroll the table horizontally. Suggested corrections are review steps, not automatic import instructions.</p>
+    <div class="diff-scroll" role="region" aria-label="Feed audit checklist" aria-describedby="table-help" tabindex="0">
+      <table class="csv-diff"><caption>Field / check standard / common symptom / safe correction</caption><thead><tr><th scope="col">Field</th><th scope="col">Check standard</th><th scope="col">Common error or symptom</th><th scope="col">Safe correction</th></tr></thead><tbody>
+      <tr><th scope="row">Title → <code>title</code></th><td>Accurate submitted title, at most 150 characters.</td><td>Overlong or repetitive title.</td><td>Shorten verified wording; preserve essential variant details.</td></tr>
+      <tr><th scope="row">Barcode → <code>gtin</code></th><td>Genuine manufacturer identifier for the exact variant.</td><td>Missing, invalid or mismatched identifier.</td><td>Verify packaging/manufacturer. Never fabricate; keep uncertain items out of the repair file.</td></tr>
+      <tr><th scope="row"><code>brand</code>, <code>mpn</code>, <code>identifier_exists</code></th><td>Real identifiers and verified channel mapping.</td><td>Missing identifiers or inappropriate exemption.</td><td>Use genuine brand/MPN where applicable; <code>no</code> only for verified identifier-free own/custom items.</td></tr>
+      <tr><th scope="row">Body (HTML) → <code>description</code></th><td>Non-empty, specific and consistent with the page.</td><td>Blank, thin or unrelated description.</td><td>Add verified details; preview HTML and submitted output.</td></tr>
+      <tr><th scope="row">Image Src → <code>image_link</code></th><td>Fetchable, suitable image of the correct item.</td><td>Broken link, wrong variant or inaccessible image.</td><td>Verify replacement URL and association before updating.</td></tr>
+      <tr><th scope="row">Image Alt Text</th><td>Short, factual description of the visible image.</td><td>Missing storefront accessibility text, not a feed rejection itself.</td><td>Add accurate alt text without changing the gallery.</td></tr>
+      <tr><th scope="row">Protected fields</th><td>Price, SKU, inventory, Handle and official feed source unchanged.</td><td>Unintended differences in the preview.</td><td>Stop the import; restore the original values and review the diff.</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+  <section id="example">
+    <h2>Anonymized Before/After Example</h2>
+    <p class="example-label">Illustrative anonymous example only. Constructed for this guide, not a real customer result, approval claim or performance measurement.</p>
+    <p>Imagine a merchant selling a custom ceramic mug. The proposed file only edits verified text. Identifier research and image checks stay separate from the import until confirmed.</p>
+    <div class="diff-scroll" role="region" aria-label="Illustrative before and after edits" tabindex="0"><table class="csv-diff"><caption>Proposed changes for merchant review, not a ready-to-import CSV</caption><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Review note</th></tr></thead><tbody>
+      <tr><th scope="row">Title</th><td>Handmade Ceramic Mug Blue Blue Mug Ceramic Coffee Cup Gift Mug Handmade Ceramic Mug for Coffee and Tea Blue Glaze Ceramic Coffee Mug Gift for Home and Office Coffee Lovers</td><td>Handmade Ceramic Mug, Blue Glaze, 300 ml</td><td>Remove repetition; capacity must be verified against product specifications.</td></tr>
+      <tr><th scope="row">Description</th><td>Empty</td><td>Blue-glazed ceramic mug with a 300 ml capacity, sold individually.</td><td>Use only confirmed material, capacity and pack quantity.</td></tr>
+      <tr><th scope="row">Image Alt Text</th><td>Empty</td><td>Blue-glazed ceramic mug with handle</td><td>Describes the actual image; does not resolve a broken URL.</td></tr>
+      <tr><th scope="row">GTIN / MPN</th><td>Unknown</td><td>Unchanged; manual review required</td><td>No invented barcode and no automatic identifier exemption.</td></tr>
+      <tr><th scope="row">Price / SKU / Inventory / Handle / source</th><td>Original values and official channel</td><td>Unchanged</td><td>Confirm the diff before and after any approved import.</td></tr>
+      </tbody></table></div>
+    <p>After an approved sample edit, check the live page, submitted values and Merchant Center issue status. Save the result, including any unresolved warning. This example promises no approval or sales outcome.</p>
+  </section>
+  <section id="free-audit">
+    <h2>Free No-Login Offline Diagnostic</h2>
+    <p>Send your public Shopify store URL to request a free offline catalog diagnostic. No Shopify or Google account login is needed. We review publicly visible information and email a summary of findings and proposed non-destructive edits for you to inspect. Private feed and account issues may remain unverified.</p>
+    <p>Include a few affected public product URLs and, optionally, a redacted issue description. Do not send passwords, access tokens, private customer information or an unredacted account export. Nothing is imported or written to your store by this request.</p>
+    <a class="cta" href="mailto:tanlun678@gmail.com?subject=Free%20Offline%20Shopify%20GMC%20Audit">Request a free offline Shopify GMC audit</a>
+    <p><a class="text-link" href="/#sample">See the sample report and CSV diff</a></p>
+    <p class="fine">Prefer the Shopify app? <a href="/#how">Starter Repair is $29/mo for up to 1,000 products, billed through Shopify</a>. See the homepage for early-access details. The free offline diagnostic does not require a paid plan.</p>
+  </section>
+</article>
+</main>
+<footer><p><a href="/">CatalogHarbor home</a> · <a href="/#sample">Sample report</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="fine">Not affiliated with Google LLC or Shopify Inc. Product names describe compatibility.</p></footer>
+</body>
+</html>
