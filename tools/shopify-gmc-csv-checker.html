@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Shopify GMC CSV Feed Checker (Title, Compare-at Price &amp; GTIN) — CatalogHarbor</title>
+<meta name="description" content="Check your Shopify Products export CSV locally in your browser for Google Merchant Center errors: titles over 150 chars, ALL CAPS titles, invalid compare-at prices, invalid GS1 GTIN check digits, missing SKUs, and missing images. Zero uploads.">
+<link rel="canonical" href="https://catalogharbor.romain-ai.com/tools/shopify-gmc-csv-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Shopify GMC CSV Feed Checker (Title, Compare-at Price &amp; GTIN) — CatalogHarbor">
+<meta property="og:description" content="Check your Shopify Products export CSV locally in your browser for Google Merchant Center errors: titles over 150 chars, ALL CAPS titles, invalid compare-at prices, invalid GS1 GTIN check digits, missing SKUs, and missing images. Zero uploads.">
+<meta property="og:url" content="https://catalogharbor.romain-ai.com/tools/shopify-gmc-csv-checker.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.checker-page{max-width:960px}
+.checker-hero{padding-bottom:28px}
+.demo-badge{display:inline-block;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;margin:0 0 10px;font-size:13px;font-weight:600}
+.demo-badge[hidden]{display:none}
+.tool-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.dropzone{display:block;border:1px dashed var(--accent);border-radius:10px;padding:20px;text-align:center;cursor:pointer;color:var(--text);background:rgba(79,140,255,.06)}
+.dropzone.dragover{background:rgba(79,140,255,.18);border-style:solid}
+.dropzone strong{display:block;margin-bottom:4px}
+.dropzone small{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.button-row,.download-row,.filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.btn{font:inherit;font-weight:600;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.07);text-decoration:none}
+.btn.secondary{background:transparent;border-color:var(--line);color:var(--text)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,.dropzone:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+details.tool-panel{padding:14px 16px}
+details.tool-panel summary{cursor:pointer}
+textarea{width:100%;min-height:130px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0 4px;resize:vertical}
+select,input[type="search"]{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.status{margin:14px 0 0;font-size:14px;color:var(--muted);min-height:22px}
+.error-box{border:1px solid #d9534f;background:rgba(217,83,79,.12);border-radius:10px;padding:12px 14px;margin:12px 0;color:#ffd7d5}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .label{display:block;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+.kpi .value{display:block;font-size:26px;font-weight:700;line-height:1.25;margin-top:4px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.type-badge{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--muted)}
+.type-badge.has-issues{border-color:var(--accent);color:var(--text)}
+.table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.issues-table{width:100%;min-width:760px;border-collapse:collapse;font-size:13.5px;text-align:left}
+.issues-table th,.issues-table td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.issues-table thead th{color:var(--muted);font-size:12.5px;border-top:0;white-space:nowrap}
+.issue-code{color:var(--accent);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.privacy-box,.conversion-card{border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0;background:var(--card)}
+.privacy-box{border-left:3px solid var(--ok)}
+.conversion-card{border-color:var(--accent)}
+.conversion-card h2{font-size:21px}
+.privacy-box p,.conversion-card p{color:var(--muted)}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+@media(max-width:600px){
+  .checker-hero h1{font-size:29px}
+  .tool-panel{padding:14px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .value{font-size:22px}
+  .filter-row{align-items:stretch}
+  .filter-row label.field{flex:1 1 100%}
+  .filter-row select,.filter-row input[type="search"]{width:100%}
+  .button-row .btn,.download-row .btn{width:100%;text-align:center}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CatalogHarbor Free Shopify GMC CSV Feed Checker",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://catalogharbor.romain-ai.com/tools/shopify-gmc-csv-checker.html"
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <span class="brand">CatalogHarbor</span>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/#start">Free offline audit</a>
+    <a href="/#sample">Sample report</a>
+    <a href="/guides/shopify-google-merchant-center-feed-fixes.html">GMC Guide</a>
+    <a href="/privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main class="checker-page">
+  <section class="hero checker-hero">
+    <p class="demo-badge" id="demo-badge">Example Data (Not Your Store)</p>
+    <h1>Free Shopify GMC CSV Feed Checker</h1>
+    <p class="sub">Check a Shopify Products export CSV locally in your browser for Google Merchant Center title, compare-at price, GTIN, SKU and image data issues. Nothing is uploaded.</p>
+  </section>
+
+  <section id="checker" aria-labelledby="checker-heading">
+    <h2 id="checker-heading">Check your CSV</h2>
+    <div class="tool-panel">
+      <label class="dropzone" id="dropzone" for="file-input">
+        <strong>Upload / Drag-and-Drop Shopify Products .csv</strong>
+        <small>Read locally with FileReader. Your file never leaves this browser tab.</small>
+        <input class="sr-only" id="file-input" type="file" accept=".csv,text/csv">
+      </label>
+      <div class="button-row">
+        <button type="button" class="btn secondary" id="load-sample">Load Sample CSV</button>
+        <button type="button" class="btn secondary" id="clear-data">Clear</button>
+      </div>
+    </div>
+
+    <details class="tool-panel" id="paste-details">
+      <summary>Paste CSV Text</summary>
+      <p class="fine">Paste the contents of a Shopify Products CSV export, then select Run Check. Parsing happens only in this page.</p>
+      <textarea id="csv-text" spellcheck="false" aria-label="Shopify Products CSV text"></textarea>
+      <button type="button" class="btn" id="run-check">Run Check</button>
+    </details>
+
+    <div class="status" id="status-message" role="status" aria-live="polite"></div>
+    <div class="error-box" id="error-box" role="alert" hidden></div>
+
+    <section id="results-section" aria-labelledby="results-heading">
+      <h2 id="results-heading">Check results</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><span class="label">Rows Parsed</span><span class="value" id="kpi-rows">0</span></div>
+        <div class="kpi"><span class="label">Unique Products</span><span class="value" id="kpi-products">0</span></div>
+        <div class="kpi"><span class="label">Variant Rows</span><span class="value" id="kpi-variants">0</span></div>
+        <div class="kpi"><span class="label">Total Flags</span><span class="value" id="kpi-flags">0</span></div>
+        <div class="kpi"><span class="label">Clean Variants %</span><span class="value" id="kpi-clean">0%</span></div>
+      </div>
+
+      <h3>Issues by type</h3>
+      <div class="badges" id="type-badges" aria-label="Issue counts by type"></div>
+
+      <h3>Issue details</h3>
+      <div class="filter-row">
+        <label class="field" for="issue-filter">Filter by issue
+          <select id="issue-filter"></select>
+        </label>
+        <label class="field" for="issue-search">Search Handle or SKU
+          <input id="issue-search" type="search" placeholder="e.g. northpine or NP-LINEN">
+        </label>
+      </div>
+      <p class="fine" id="issues-note"></p>
+      <div class="table-wrap" role="region" aria-label="Issue details table" tabindex="0">
+        <table class="issues-table">
+          <thead><tr><th scope="col">Row</th><th scope="col">Issue Type</th><th scope="col">Handle</th><th scope="col">SKU</th><th scope="col">Title</th><th scope="col">Current Value</th><th scope="col">Recommended Fix</th></tr></thead>
+          <tbody id="issues-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="download-row">
+        <button type="button" class="btn" id="download-issues" disabled>Download Issue Report CSV</button>
+        <button type="button" class="btn secondary" id="download-safe-fix" disabled>Download Safe Compare-at-Price Fix CSV</button>
+      </div>
+      <p class="fine">Both downloads are generated locally as RFC-4180 CSV files with CRLF line endings. The safe compare-at-price fix is non-destructive: it only clears invalid Variant Compare At Price cells and never changes prices, SKUs, GTINs or other columns.</p>
+    </section>
+
+    <aside class="privacy-box" aria-label="Privacy and limitations">
+      <h2>Private by design, with clear limits</h2>
+      <p>This checker runs 100% in your browser: zero uploads, no analytics and no server-side processing. You can verify in the DevTools Network panel that checking a CSV sends no data.</p>
+      <p>Limits: a client-side check cannot test whether image URLs return HTTP 200, whether they are large enough, or how Google Merchant Center reviews your account. It does not check live-store data, policy issues or account-level disapprovals. It never invents a GTIN: add a genuine manufacturer GTIN/UPC/EAN for branded products; only genuinely custom or identifier-free products should be handled under Google&rsquo;s identifier guidelines.</p>
+    </aside>
+
+    <aside class="conversion-card" id="conversion-card" aria-labelledby="conversion-heading">
+      <h2 id="conversion-heading">Want a full live-store GMC audit and upload-ready fix CSV?</h2>
+      <p>CatalogHarbor offers a free no-login public catalog offline diagnostic, plus the Shopify app Starter Repair at $29/mo for up to 1,000 products with diff preview before changes and one-click rollback.</p>
+      <p><a class="btn" id="audit-cta" href="mailto:tanlun678@gmail.com?subject=Free%20CatalogHarbor%20GMC%20Audit%20Request&amp;body=Please%20reply%20with%20your%20public%20Shopify%20store%20domain%20so%20we%20can%20run%20a%20free%20offline%20catalog%20audit.">Request a free GMC audit by email</a></p>
+      <p class="fine">The email button only inserts anonymous counts from this check and asks you to type your store domain. It never includes product titles, SKUs, handles or CSV rows.</p>
+      <p class="fine">Learn more on the <a href="/#start">CatalogHarbor homepage</a> or read the <a href="/#sample">sample offline audit and CSV diff</a>.</p>
+    </aside>
+  </section>
+
+  <section aria-labelledby="more-guides">
+    <h2 id="more-guides">More Shopify GMC guides</h2>
+    <div class="footer-links">
+      <a href="/">CatalogHarbor home</a>
+      <a href="/guides/shopify-google-merchant-center-feed-fixes.html">Shopify Google Merchant Center feed fixes</a>
+      <a href="/guides/shopify-compare-at-price-gmc-sale-price-fixes.html">Shopify compare-at price and sale price fixes</a>
+      <a href="/guides/shopify-missing-gtin-barcode-gmc-fix.html">Fix missing Shopify GTINs and barcodes</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="/">CatalogHarbor</a> · <a href="/guides/shopify-google-merchant-center-feed-fixes.html">GMC Guide</a> · <a href="/guides/shopify-compare-at-price-gmc-sale-price-fixes.html">Compare-at Price Guide</a> · <a href="/guides/shopify-missing-gtin-barcode-gmc-fix.html">Missing GTIN &amp; Barcode Guide</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  <p class="fine">Not affiliated with Google LLC or Shopify Inc. Google Shopping, Merchant Center and Shopify are trademarks of their owners, named only to describe compatibility.</p>
+</footer>
+
+<script>
+(function (global) {
+  'use strict';
+
+  var CANONICAL_COLUMNS = [
+    'Handle', 'Title', 'Body (HTML)', 'Option1 Name', 'Option1 Value',
+    'Option2 Name', 'Option2 Value', 'Option3 Name', 'Option3 Value',
+    'Variant SKU', 'Variant Price', 'Variant Compare At Price',
+    'Variant Barcode', 'Image Src'
+  ];
+
+  var ISSUE_TYPES = [
+    'title_too_long', 'title_all_caps', 'invalid_compare_at_price',
+    'missing_gtin', 'invalid_gtin', 'missing_sku', 'missing_description',
+    'missing_image', 'non_https_image'
+  ];
+
+  var ISSUE_LABELS = {
+    title_too_long: 'Title over 150 characters',
+    title_all_caps: 'ALL CAPS title',
+    invalid_compare_at_price: 'Invalid compare-at price',
+    missing_gtin: 'Missing GTIN / barcode',
+    invalid_gtin: 'Invalid GTIN check digit',
+    missing_sku: 'Missing SKU',
+    missing_description: 'Missing description',
+    missing_image: 'Missing image',
+    non_https_image: 'Non-HTTPS image'
+  };
+
+  var FIXES = {
+    title_too_long: 'Shorten the title to 150 characters or fewer while keeping the product name, brand, size and key verified attributes.',
+    title_all_caps: 'Rewrite the title in sentence or title case and remove all-caps promotional wording.',
+    invalid_compare_at_price: 'Clear Variant Compare At Price for this variant or set it above Variant Price. Do not change Variant Price automatically.',
+    missing_gtin: 'Add the genuine manufacturer GTIN/UPC/EAN for branded products. Only genuinely custom or identifier-free products should be handled under Google identifier guidelines; never invent a GTIN or misuse identifier_exists=no for branded goods.',
+    invalid_gtin: 'Correct the barcode to the genuine manufacturer GTIN with a valid GS1 check digit. Never fabricate a GTIN.',
+    missing_sku: 'Add the store SKU for this variant so variants and inventory stay uniquely matched.',
+    missing_description: 'Add a specific product description in Body (HTML) using verified product facts.',
+    missing_image: 'Add at least one product image URL for this Handle.',
+    non_https_image: 'Use an https:// URL for every Image Src on this product.'
+  };
+
+  function normalizeHeader(name) {
+    return String(name == null ? '' : name).replace(/^\uFEFF/, '').trim().toLowerCase();
+  }
+
+  function csvEscape(value) {
+    var s = String(value == null ? '' : value);
+    if (/[",\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function toCsv(rows) {
+    return rows.map(function (row) {
+      return row.map(csvEscape).join(',');
+    }).join('\r\n');
+  }
+
+  // RFC-4180 parser: BOM, CRLF/LF, quoted commas/newlines and doubled quotes.
+  function parseCSV(text) {
+    var input = String(text == null ? '' : text);
+    if (input.charCodeAt(0) === 0xFEFF) input = input.slice(1);
+    var rows = [];
+    var row = [];
+    var field = '';
+    var inQuotes = false;
+    var i = 0;
+    var len = input.length;
+    while (i < len) {
+      var ch = input[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (input[i + 1] === '"') {
+            field += '"';
+            i += 2;
+          } else {
+            inQuotes = false;
+            i += 1;
+          }
+        } else {
+          field += ch;
+          i += 1;
+        }
+      } else if (ch === '"' && field === '') {
+        inQuotes = true;
+        i += 1;
+      } else if (ch === ',') {
+        row.push(field);
+        field = '';
+        i += 1;
+      } else if (ch === '\r' || ch === '\n') {
+        row.push(field);
+        field = '';
+        rows.push(row);
+        row = [];
+        if (ch === '\r' && input[i + 1] === '\n') i += 2;
+        else i += 1;
+      } else {
+        field += ch;
+        i += 1;
+      }
+    }
+    if (field !== '' || row.length > 0) {
+      row.push(field);
+      rows.push(row);
+    }
+    // Drop fully empty rows produced by trailing newlines.
+    return rows.filter(function (r) {
+      return r.some(function (cell) { return String(cell).trim() !== ''; });
+    });
+  }
+
+  function normalizeBarcode(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    s = s.replace(/^'+(?=\d)/, '');
+    s = s.replace(/[\s-]+/g, '');
+    return s;
+  }
+
+  function isValidGTIN(raw) {
+    var s = normalizeBarcode(raw);
+    if (!/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(s)) return false;
+    var sum = 0;
+    var weight = 3;
+    for (var i = s.length - 2; i >= 0; i -= 1) {
+      sum += Number(s[i]) * weight;
+      weight = weight === 3 ? 1 : 3;
+    }
+    var expected = (10 - (sum % 10)) % 10;
+    return expected === Number(s[s.length - 1]);
+  }
+
+  function parseMoney(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return NaN;
+    s = s.replace(/[\s,]/g, '').replace(/[$€£¥₹]/g, '');
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  }
+
+  function stripHtml(html) {
+    return String(html == null ? '' : html)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&(?:nbsp|#160|#xA0);/gi, ' ')
+      .replace(/\s+/g, '')
+      .trim();
+  }
+
+  function titleStats(title) {
+    var letters = String(title || '').match(/[A-Za-z]/g) || [];
+    var upper = String(title || '').match(/[A-Z]/g) || [];
+    return { letters: letters.length, upper: upper.length, ratio: letters.length ? upper.length / letters.length : 0 };
+  }
+
+  function parseTable(csvText) {
+    var parsed = parseCSV(csvText);
+    if (parsed.length === 0) return { error: 'The CSV is empty. Paste Shopify Products CSV text or choose a .csv file.' };
+    var header = parsed[0].map(function (h) { return String(h).replace(/^\uFEFF/, '').trim(); });
+    var headerIndex = {};
+    header.forEach(function (h, idx) { headerIndex[normalizeHeader(h)] = idx; });
+    if (!Object.prototype.hasOwnProperty.call(headerIndex, normalizeHeader('Handle'))) {
+      return { error: 'This CSV is missing a Handle column. Export Shopify Products CSV with its standard header row and try again.' };
+    }
+    var dataRows = parsed.slice(1).map(function (cells, idx) {
+      var map = {};
+      CANONICAL_COLUMNS.forEach(function (name) {
+        var at = headerIndex[normalizeHeader(name)];
+        map[name] = at == null ? '' : String(cells[at] == null ? '' : cells[at]);
+      });
+      return { rowNumber: idx + 2, cells: cells, map: map };
+    }).filter(function (item) {
+      return item.cells.some(function (c) { return String(c).trim() !== ''; });
+    });
+    if (dataRows.length === 0) {
+      return { error: 'This CSV has a header row but no product data rows.' };
+    }
+    return { header: header, dataRows: dataRows };
+  }
+
+  function analyzeCsv(csvText) {
+    var table = parseTable(csvText);
+    if (table.error) {
+      return { ok: false, error: table.error, rowsParsed: 0, uniqueProducts: 0, variantRows: 0, totalFlags: 0, cleanVariantsPercent: 0, issueCounts: {}, issues: [], invalidCompareRowNumbers: [] };
+    }
+    var groups = {};
+    var order = [];
+    table.dataRows.forEach(function (item) {
+      var handle = item.map.Handle.trim();
+      if (!handle) return;
+      if (!groups[handle]) {
+        groups[handle] = { handle: handle, rows: [] };
+        order.push(handle);
+      }
+      item.handle = handle;
+      groups[handle].rows.push(item);
+    });
+    var rowsParsed = table.dataRows.length;
+    var issues = [];
+    var variantRowCount = 0;
+    var variantFlags = {};
+    var invalidCompareRowNumbers = [];
+
+    order.forEach(function (handle) {
+      var group = groups[handle];
+      var primary = group.rows[0];
+      for (var k = 1; k < group.rows.length; k += 1) {
+        if (group.rows[k].map.Title.trim() !== '') { primary = group.rows[k]; break; }
+      }
+      group.rows.forEach(function (item) {
+        item.isPrimary = item === primary;
+        var m = item.map;
+        item.isGallery = !item.isPrimary &&
+          m['Variant Price'].trim() === '' &&
+          m['Variant SKU'].trim() === '' &&
+          m['Option1 Value'].trim() === '' &&
+          m['Variant Barcode'].trim() === '' &&
+          m['Image Src'].trim() !== '';
+      });
+      var nonGalleryRows = group.rows.filter(function (item) { return !item.isGallery; });
+      variantRowCount += nonGalleryRows.length;
+      function addIssue(item, type, current) {
+        issues.push({
+          row: item.rowNumber,
+          handle: handle,
+          title: item.map.Title.trim(),
+          sku: item.map['Variant SKU'].trim(),
+          type: type,
+          current: String(current == null ? '' : current),
+          fix: FIXES[type]
+        });
+        variantFlags[item.rowNumber] = true;
+      }
+
+      var primaryTitle = primary.map.Title.trim();
+      if (primaryTitle.length > 150) addIssue(primary, 'title_too_long', primaryTitle);
+      var ts = titleStats(primaryTitle);
+      if (ts.letters >= 12 && ts.ratio >= 0.85) addIssue(primary, 'title_all_caps', primaryTitle);
+      if (stripHtml(primary.map['Body (HTML)']) === '') addIssue(primary, 'missing_description', primary.map['Body (HTML)']);
+
+      var imageRows = group.rows.filter(function (r) { return r.map['Image Src'].trim() !== ''; });
+      if (imageRows.length === 0) {
+        addIssue(primary, 'missing_image', '');
+      } else {
+        var badImages = imageRows.filter(function (r) { return !/^https:\/\//i.test(r.map['Image Src'].trim()); });
+        if (badImages.length > 0) addIssue(primary, 'non_https_image', badImages.map(function (r) { return r.map['Image Src'].trim(); }).join(' | '));
+      }
+
+      nonGalleryRows.forEach(function (item) {
+        var m = item.map;
+        var compareRaw = m['Variant Compare At Price'].trim();
+        if (compareRaw !== '') {
+          var compareAt = parseMoney(compareRaw);
+          var price = parseMoney(m['Variant Price']);
+          if (!(Number.isFinite(compareAt) && compareAt > 0) || (Number.isFinite(price) && compareAt <= price)) {
+            addIssue(item, 'invalid_compare_at_price', compareRaw);
+            invalidCompareRowNumbers.push(item.rowNumber);
+          }
+        }
+        var barcodeRaw = m['Variant Barcode'].trim();
+        if (barcodeRaw === '') {
+          addIssue(item, 'missing_gtin', '');
+        } else if (!isValidGTIN(barcodeRaw)) {
+          addIssue(item, 'invalid_gtin', barcodeRaw);
+        }
+        if (m['Variant SKU'].trim() === '') addIssue(item, 'missing_sku', '');
+      });
+    });
+
+    var issueCounts = {};
+    ISSUE_TYPES.forEach(function (t) { issueCounts[t] = 0; });
+    issues.forEach(function (i) { issueCounts[i.type] = (issueCounts[i.type] || 0) + 1; });
+    var cleanRows = 0;
+    table.dataRows.forEach(function (item) {
+      if (item.handle && item.isGallery) return;
+      if (item.handle && !variantFlags[item.rowNumber]) cleanRows += 1;
+    });
+    var cleanPercent = variantRowCount ? Math.round((cleanRows / variantRowCount) * 100) : 0;
+    return {
+      ok: true,
+      error: null,
+      rowsParsed: rowsParsed,
+      uniqueProducts: order.length,
+      variantRows: variantRowCount,
+      totalFlags: issues.length,
+      cleanVariantsPercent: cleanPercent,
+      issueCounts: issueCounts,
+      issues: issues,
+      invalidCompareRowNumbers: invalidCompareRowNumbers
+    };
+  }
+
+  function buildIssueReportCsv(issues) {
+    var rows = [['Row', 'Handle', 'Title', 'Variant SKU', 'Issue Type', 'Current Value', 'Recommended Fix']];
+    (issues || []).forEach(function (i) {
+      rows.push([i.row, i.handle, i.title, i.sku, i.type, i.current, i.fix]);
+    });
+    return toCsv(rows);
+  }
+
+  function buildSafeFixCsv(csvText) {
+    var table = parseTable(csvText);
+    var outHeader = ['Handle', 'Title', 'Option1 Name', 'Option1 Value', 'Option2 Name', 'Option2 Value', 'Option3 Name', 'Option3 Value', 'Variant SKU', 'Variant Price', 'Variant Compare At Price'];
+    var out = [outHeader];
+    if (table.error) return toCsv(out);
+    var groups = {};
+    var order = [];
+    table.dataRows.forEach(function (item) {
+      var handle = item.map.Handle.trim();
+      if (!handle) return;
+      if (!groups[handle]) { groups[handle] = []; order.push(handle); }
+      groups[handle].push(item);
+    });
+    order.forEach(function (handle) {
+      var rows = groups[handle];
+      var primary = rows[0];
+      for (var k = 1; k < rows.length; k += 1) {
+        if (rows[k].map.Title.trim() !== '') { primary = rows[k]; break; }
+      }
+      rows.forEach(function (item) {
+        item.isPrimary = item === primary;
+        var m = item.map;
+        item.isGallery = !item.isPrimary &&
+          m['Variant Price'].trim() === '' &&
+          m['Variant SKU'].trim() === '' &&
+          m['Option1 Value'].trim() === '' &&
+          m['Variant Barcode'].trim() === '' &&
+          m['Image Src'].trim() !== '';
+      });
+      rows.forEach(function (item) {
+        if (item.isGallery) return;
+        var m = item.map;
+        var compareRaw = m['Variant Compare At Price'].trim();
+        if (compareRaw === '') return;
+        var compareAt = parseMoney(compareRaw);
+        var price = parseMoney(m['Variant Price']);
+        var invalid = !(Number.isFinite(compareAt) && compareAt > 0) || (Number.isFinite(price) && compareAt <= price);
+        if (!invalid) return;
+        out.push([
+          m.Handle, m.Title, m['Option1 Name'], m['Option1 Value'],
+          m['Option2 Name'], m['Option2 Value'], m['Option3 Name'], m['Option3 Value'],
+          m['Variant SKU'], m['Variant Price'], ''
+        ]);
+      });
+    });
+    return toCsv(out);
+  }
+
+  function makeRow(handle, title, body, o1n, o1v, o2n, o2v, o3n, o3v, sku, price, compare, barcode, image) {
+    return [handle, title, body, o1n || '', o1v || '', o2n || '', o2v || '', o3n || '', o3v || '', sku || '', price || '', compare || '', barcode || '', image || ''];
+  }
+
+  var SAMPLE_ROWS = [
+    ['Handle', 'Title', 'Body (HTML)', 'Option1 Name', 'Option1 Value', 'Option2 Name', 'Option2 Value', 'Option3 Name', 'Option3 Value', 'Variant SKU', 'Variant Price', 'Variant Compare At Price', 'Variant Barcode', 'Image Src'],
+    makeRow('northpine-linen-throw', 'Northpine Home Organic Linen Throw Blanket, Sage Green, 150 x 200 cm', '<p>Woven from European flax linen for everyday comfort.</p>', 'Color', 'Sage Green', '', '', '', '', 'NP-LINEN-SAGE', '68.00', '82.00', '4006381333931', 'https://cdn.example.com/northpine/linen-throw.jpg'),
+    makeRow('northpine-linen-throw', '', '', '', '', '', '', '', '', '', '', '', '', 'https://cdn.example.com/northpine/linen-throw-detail.jpg'),
+    makeRow('northpine-linen-throw', '', '', 'Color', 'Oatmeal', '', '', '', '', 'NP-LINEN-OAT', '68.00', '78.00', "'4006381333931", ''),
+    makeRow('harborline-trail-pack-30l', 'Harborline Gear Trail Pack 30L Water Resistant Hiking Backpack with Adjustable Straps, Padded Laptop Sleeve and Removable Rain Cover for Weekend Adventures', '<p>Durable ripstop hiking pack with a padded back panel.</p>', 'Color', 'Forest', '', '', '', '', 'HG-PACK-30', '129.00', '149.00', '036000291452', 'http://cdn.example.com/harborline/trail-pack.jpg'),
+    makeRow('harborline-trail-pack-30l', '', '', '', '', '', '', '', '', '', '', '', '', 'https://cdn.example.com/harborline/trail-pack-detail.jpg'),
+    makeRow('harborline-trail-pack-30l', '', '', 'Color', 'Graphite', '', '', '', '', 'HG-PACK-30-GR', '129.00', '145.00', "'4006381333931", ''),
+    makeRow('harborline-allcaps-promo', 'BEST SELLING HARBORLINE CAMP MUG LIMITED TIME PROMOTION', '<p> &nbsp; </p>', 'Color', 'Cream', '', '', '', '', '', '19.00', '19.00', '', ''),
+    makeRow('northpine-ceramic-planter', 'Northpine Home Speckled Ceramic Planter, 18 cm', '<p>Stoneware planter with a matte speckled glaze.</p>', 'Size', '18 cm', '', '', '', '', 'NP-PLANTER-18', '24.00', '30.00', '4006381333932', 'https://cdn.example.com/northpine/planter.jpg'),
+    makeRow('northpine-ceramic-planter', '', '', '', '', '', '', '', '', '', '', '', '', 'https://cdn.example.com/northpine/planter-detail.jpg'),
+    makeRow('harborline-camp-mug', 'Harborline Gear Enamel Camp Mug, 350 ml', '<p>Lightweight enamel mug for camp and kitchen.</p>', 'Color', 'Navy', '', '', '', '', 'HG-MUG-350', '16.00', '16.00', '96385074', 'https://cdn.example.com/harborline/mug.jpg'),
+    makeRow('northpine-cotton-napkins', 'Northpine Home Cotton Napkin Set of Four, Oatmeal', '<p>Soft cotton napkins for daily table settings.</p>', 'Size', 'Set of 4', '', '', '', '', 'NP-NAP-4', '22.00', '', '', 'https://cdn.example.com/northpine/napkins.jpg'),
+    makeRow('harborline-trail-bottle', 'Harborline Gear Insulated Trail Bottle, 750 ml', '<p>Double-wall stainless steel bottle for day hikes.</p>', 'Color', 'Slate', '', '', '', '', 'HG-BTL-750', '28.00', '34.00', '10012345000017', 'https://cdn.example.com/harborline/trail-bottle.jpg')
+  ];
+  var SAMPLE_CSV = toCsv(SAMPLE_ROWS);
+
+  function updateMailto(stats) {
+    var cta = document.getElementById('audit-cta');
+    if (!cta) return;
+    var parts = [];
+    if (stats && stats.ok) {
+      parts.push('CSV stats only (no product titles, SKUs or rows included):');
+      parts.push('rows=' + stats.rowsParsed + ', products=' + stats.uniqueProducts + ', variant_rows=' + stats.variantRows + ', flags=' + stats.totalFlags + ', clean_variants=' + stats.cleanVariantsPercent + '%');
+      var issueBits = ISSUE_TYPES.filter(function (t) { return (stats.issueCounts[t] || 0) > 0; }).map(function (t) { return t + '=' + stats.issueCounts[t]; });
+      if (issueBits.length) parts.push('issues=' + issueBits.join('; '));
+    }
+    parts.push('Please reply with your public Shopify store domain so we can run a free offline catalog audit.');
+    cta.setAttribute('href', 'mailto:tanlun678@gmail.com?subject=' + encodeURIComponent('Free CatalogHarbor GMC Audit Request') + '&body=' + encodeURIComponent(parts.join(' ')));
+  }
+
+  function init() {
+    var state = { stats: null, csvText: '', sampleLoaded: false };
+    var els = {
+      file: document.getElementById('file-input'),
+      dropzone: document.getElementById('dropzone'),
+      textarea: document.getElementById('csv-text'),
+      run: document.getElementById('run-check'),
+      sample: document.getElementById('load-sample'),
+      clear: document.getElementById('clear-data'),
+      demoBadge: document.getElementById('demo-badge'),
+      status: document.getElementById('status-message'),
+      error: document.getElementById('error-box'),
+      results: document.getElementById('results-section'),
+      kpiRows: document.getElementById('kpi-rows'),
+      kpiProducts: document.getElementById('kpi-products'),
+      kpiVariants: document.getElementById('kpi-variants'),
+      kpiFlags: document.getElementById('kpi-flags'),
+      kpiClean: document.getElementById('kpi-clean'),
+      badges: document.getElementById('type-badges'),
+      filter: document.getElementById('issue-filter'),
+      search: document.getElementById('issue-search'),
+      note: document.getElementById('issues-note'),
+      tbody: document.getElementById('issues-tbody'),
+      dlIssues: document.getElementById('download-issues'),
+      dlFix: document.getElementById('download-safe-fix')
+    };
+
+    function setText(el, value) { el.textContent = String(value); }
+    function clearNode(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+    function resetNumbers() {
+      setText(els.kpiRows, '0');
+      setText(els.kpiProducts, '0');
+      setText(els.kpiVariants, '0');
+      setText(els.kpiFlags, '0');
+      setText(els.kpiClean, '0%');
+      clearNode(els.badges);
+      clearNode(els.tbody);
+      els.note.textContent = '';
+      els.dlIssues.disabled = true;
+      els.dlFix.disabled = true;
+      els.filter.value = 'all';
+      updateMailto(null);
+    }
+
+    function showError(message) {
+      state.stats = null;
+      els.results.hidden = true;
+      els.error.hidden = false;
+      els.error.textContent = message;
+      els.status.textContent = '';
+      resetNumbers();
+      fillFilter();
+    }
+
+    function fillFilter() {
+      clearNode(els.filter);
+      var all = document.createElement('option');
+      all.value = 'all';
+      all.textContent = 'All issue types';
+      els.filter.appendChild(all);
+      ISSUE_TYPES.forEach(function (t) {
+        var opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = ISSUE_LABELS[t] + ' (' + ((state.stats && state.stats.issueCounts[t]) || 0) + ')';
+        els.filter.appendChild(opt);
+      });
+    }
+
+    function renderBadges(stats) {
+      clearNode(els.badges);
+      ISSUE_TYPES.forEach(function (t) {
+        var count = stats.issueCounts[t] || 0;
+        var badge = document.createElement('span');
+        badge.className = 'type-badge' + (count > 0 ? ' has-issues' : '');
+        badge.textContent = ISSUE_LABELS[t] + ': ' + count;
+        els.badges.appendChild(badge);
+      });
+    }
+
+    function renderIssues() {
+      clearNode(els.tbody);
+      if (!state.stats || !state.stats.ok) return;
+      var filter = els.filter.value || 'all';
+      var query = (els.search.value || '').trim().toLowerCase();
+      var filtered = state.stats.issues.filter(function (i) {
+        if (filter !== 'all' && i.type !== filter) return false;
+        if (query && i.handle.toLowerCase().indexOf(query) === -1 && i.sku.toLowerCase().indexOf(query) === -1) return false;
+        return true;
+      });
+      var shown = filtered.slice(0, 200);
+      var note = 'Showing ' + shown.length + ' of ' + filtered.length + ' matching issues (' + state.stats.totalFlags + ' total).';
+      if (filtered.length > 200) note += ' Only the first 200 rows are rendered for speed; download the full issue report CSV for all ' + state.stats.totalFlags + ' issues.';
+      els.note.textContent = note;
+      if (shown.length === 0) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td');
+        td.colSpan = 7;
+        td.textContent = 'No issues match the current filter.';
+        tr.appendChild(td);
+        els.tbody.appendChild(tr);
+        return;
+      }
+      shown.forEach(function (issue) {
+        var tr = document.createElement('tr');
+        [issue.row, issue.type, issue.handle, issue.sku || '—', issue.title || '—', issue.current || '—', issue.fix].forEach(function (value, idx) {
+          var cell = document.createElement(idx === 0 ? 'th' : 'td');
+          if (idx === 0) cell.scope = 'row';
+          if (idx === 1) cell.className = 'issue-code';
+          cell.textContent = String(value);
+          tr.appendChild(cell);
+        });
+        els.tbody.appendChild(tr);
+      });
+    }
+
+    function render(stats, csvText, isSample) {
+      state.csvText = csvText;
+      state.sampleLoaded = !!isSample;
+      els.demoBadge.hidden = !isSample;
+      if (!stats.ok) {
+        showError(stats.error);
+        return;
+      }
+      state.stats = stats;
+      els.error.hidden = true;
+      els.error.textContent = '';
+      els.results.hidden = false;
+      setText(els.kpiRows, stats.rowsParsed);
+      setText(els.kpiProducts, stats.uniqueProducts);
+      setText(els.kpiVariants, stats.variantRows);
+      setText(els.kpiFlags, stats.totalFlags);
+      setText(els.kpiClean, stats.cleanVariantsPercent + '%');
+      renderBadges(stats);
+      fillFilter();
+      els.filter.value = 'all';
+      els.search.value = '';
+      renderIssues();
+      els.dlIssues.disabled = false;
+      els.dlFix.disabled = !(stats.issueCounts.invalid_compare_at_price > 0);
+      updateMailto(stats);
+      els.status.textContent = (isSample ? 'Example data loaded (not your store): ' : '') + stats.rowsParsed + ' rows parsed, ' + stats.uniqueProducts + ' products, ' + stats.totalFlags + ' issues found.';
+    }
+
+    function runText(csvText, isSample) {
+      var stats = analyzeCsv(csvText);
+      render(stats, csvText, isSample);
+    }
+
+    function downloadText(filename, text, mime) {
+      var blob = new Blob([text], { type: mime || 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+    }
+
+    function readFile(file) {
+      if (!file) return;
+      if (file.size > 25 * 1024 * 1024) {
+        showError('This file is larger than 25 MB. Use a smaller Shopify Products CSV export.');
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var text = String(reader.result || '');
+        els.textarea.value = text;
+        runText(text, false);
+      };
+      reader.onerror = function () {
+        showError('Could not read that file locally. Choose a UTF-8 Shopify Products CSV file.');
+      };
+      reader.readAsText(file);
+    }
+
+    function loadSample() {
+      els.textarea.value = SAMPLE_CSV;
+      runText(SAMPLE_CSV, true);
+    }
+
+    function clearAll() {
+      state.stats = null;
+      state.csvText = '';
+      state.sampleLoaded = false;
+      els.file.value = '';
+      els.textarea.value = '';
+      els.demoBadge.hidden = true;
+      els.error.hidden = true;
+      els.error.textContent = '';
+      els.results.hidden = true;
+      els.status.textContent = 'Cleared. Upload a CSV, paste CSV text, or load the sample data.';
+      resetNumbers();
+      fillFilter();
+    }
+
+    els.file.addEventListener('change', function () {
+      if (els.file.files && els.file.files[0]) readFile(els.file.files[0]);
+    });
+    ['dragenter', 'dragover'].forEach(function (name) {
+      els.dropzone.addEventListener(name, function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        els.dropzone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(function (name) {
+      els.dropzone.addEventListener(name, function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        els.dropzone.classList.remove('dragover');
+        if (name === 'drop' && ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+          readFile(ev.dataTransfer.files[0]);
+        }
+      });
+    });
+    els.run.addEventListener('click', function () {
+      runText(els.textarea.value, false);
+    });
+    els.sample.addEventListener('click', loadSample);
+    els.clear.addEventListener('click', clearAll);
+    els.filter.addEventListener('change', renderIssues);
+    els.search.addEventListener('input', renderIssues);
+    els.dlIssues.addEventListener('click', function () {
+      if (!state.stats || !state.stats.ok) return;
+      downloadText('catalogharbor-gmc-issues.csv', buildIssueReportCsv(state.stats.issues));
+    });
+    els.dlFix.addEventListener('click', function () {
+      if (!state.stats || !state.stats.ok || !(state.stats.issueCounts.invalid_compare_at_price > 0)) return;
+      downloadText('catalogharbor-safe-compare-at-price-fixes.csv', buildSafeFixCsv(state.csvText));
+    });
+
+    fillFilter();
+    loadSample();
+  }
+
+  global.CH_CSV_CHECKER = {
+    parseCSV: parseCSV,
+    toCsv: toCsv,
+    parseMoney: parseMoney,
+    stripHtml: stripHtml,
+    normalizeBarcode: normalizeBarcode,
+    isValidGTIN: isValidGTIN,
+    analyzeCsv: analyzeCsv,
+    buildIssueReportCsv: buildIssueReportCsv,
+    buildSafeFixCsv: buildSafeFixCsv,
+    ISSUE_TYPES: ISSUE_TYPES,
+    SAMPLE_CSV: SAMPLE_CSV
+  };
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+</body>
+</html>
