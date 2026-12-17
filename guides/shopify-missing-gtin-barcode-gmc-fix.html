@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix Missing GTIN and Barcode Warnings in Shopify &amp; Google Merchant Center | CatalogHarbor</title>
+<meta name="description" content="Fix missing or invalid GTIN warnings in Google Merchant Center. Check Shopify variant barcodes and SKUs, handle genuine custom products, and repair your feed without changing prices or inventory.">
+<link rel="canonical" href="https://catalogharbor.romain-ai.com/guides/shopify-missing-gtin-barcode-gmc-fix.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fix Missing GTIN and Barcode Warnings in Shopify &amp; Google Merchant Center">
+<meta property="og:description" content="Identify missing or invalid variant barcodes, verify genuine identifiers, and make a safe Shopify feed repair.">
+<meta property="og:url" content="https://catalogharbor.romain-ai.com/guides/shopify-missing-gtin-barcode-gmc-fix.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide{max-width:900px;overflow-wrap:anywhere}
+.guide .intro{color:var(--muted);font-size:18px}
+.guide h2{margin-top:0}
+.guide p,.guide li,.guide td{color:var(--muted)}
+.guide strong,.guide th{color:var(--text)}
+.guide code{font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 4px}
+.guide .table-scroll{max-width:100%;overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.guide table{min-width:620px;width:100%;border-collapse:collapse;font-size:14px}
+.guide th,.guide td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.guide thead th{background:#1c202a}
+.guide tbody tr:last-child>*{border-bottom:0}
+.guide .example-label{color:var(--ok);font-weight:600}
+.guide .related{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.guide .cta{white-space:normal;text-align:center}
+header.nav{flex-wrap:wrap;gap:8px 16px}
+header.nav nav{display:flex;flex-wrap:wrap;gap:8px 16px}
+header.nav nav a{margin-left:0}
+@media(max-width:600px){.guide .intro{font-size:17px}.guide h2{font-size:24px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://catalogharbor.romain-ai.com/guides/shopify-missing-gtin-barcode-gmc-fix.html#article",
+      "headline": "How to Fix Missing GTIN and Barcode Warnings in Shopify",
+      "description": "Distinguish missing and invalid GTINs, verify manufacturer barcodes, and fix Shopify variants without changing prices, inventory, or the Google feed source.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "CatalogHarbor", "url": "https://catalogharbor.romain-ai.com/"},
+      "publisher": {"@type": "Organization", "name": "CatalogHarbor", "url": "https://catalogharbor.romain-ai.com/"},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://catalogharbor.romain-ai.com/guides/shopify-missing-gtin-barcode-gmc-fix.html"}
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://catalogharbor.romain-ai.com/guides/shopify-missing-gtin-barcode-gmc-fix.html#howto",
+      "name": "Safely repair missing or invalid GTIN values in Shopify",
+      "step": [
+        {"@type": "HowToStep", "name": "Export and audit", "text": "Keep a full Shopify product CSV backup. Find variants with missing barcodes, missing SKUs, or internal SKUs in the Barcode field."},
+        {"@type": "HowToStep", "name": "Separate variants by identifier status", "text": "Use two worksheets, one for variants with a manufacturer GTIN and another for genuinely unassigned custom products. Hold ambiguous items for verification."},
+        {"@type": "HowToStep", "name": "Apply verified identifiers only", "text": "Enter the exact manufacturer GTIN where assigned. Use Custom product only for genuinely unassigned items that qualify under Google rules. Keep internal SKUs in Variant SKU."},
+        {"@type": "HowToStep", "name": "Test a small batch and validate in Merchant Center", "text": "Verify a small import, let the official Google & YouTube app sync, and reprocess if supported. Check the submitted variant attributes and warnings before applying the remaining changes."}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">CatalogHarbor</a>
+  <nav aria-label="Main navigation"><a href="/#sample">Sample audit</a><a href="/#start">Ways to start</a></nav>
+</header>
+<main class="guide">
+  <h1>How to Fix Missing GTIN and Barcode Warnings in Shopify</h1>
+  <p class="intro">Seeing <strong>Limited performance due to missing value [gtin]</strong> in Google Merchant Center? Start by checking the affected Shopify variant, not by inventing a number or replacing your live feed. Use this guide to separate missing manufacturer barcodes, invalid barcodes, and truly custom products.</p>
+  <section aria-labelledby="why">
+    <h2 id="why">Why Google Merchant Center Flags Missing GTIN &amp; Barcode on Shopify</h2>
+    <p><strong>Missing value [gtin]</strong> means Merchant Center has no submitted GTIN for the item. Check whether the manufacturer assigned one and whether the correct Shopify variant has its barcode populated and synced. <strong>Invalid value [gtin]</strong> means a value arrived but Google could not accept it. Check for internal SKUs, lost leading zeros, incorrect check digits, and codes assigned to another variant or pack size.</p>
+    <p>Shopify stores a barcode in each variant’s <strong>Barcode (ISBN, UPC, GTIN, etc.)</strong> field. When the official Google &amp; YouTube app syncs that variant, this field supplies Google’s <code>gtin</code>. A <strong>Variant SKU</strong> is your stock code; it helps you match rows but is not a GTIN or a substitute for a manufacturer part number (MPN).</p>
+  </section>
+  <section aria-labelledby="matrix">
+    <h2 id="matrix">Decision Matrix: Branded Products vs. Custom / Private-Label Products</h2>
+    <div class="table-scroll" role="region" aria-label="Barcode and SKU decision matrix" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Variant situation</th><th scope="col">What to change</th><th scope="col">What to avoid</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Brand or reseller product with an assigned GTIN</th><td>Use the real manufacturer UPC, EAN, JAN, or ISBN for that exact variant and pack size. Verify it against the package or the manufacturer.</td><td>Do not borrow a GTIN, generate a fake barcode, or set <code>identifier_exists=no</code> to hide the warning.</td></tr>
+          <tr><th scope="row">Genuinely unassigned custom, handmade, or private-label product</th><td>In Shopify’s Google &amp; YouTube app, use <strong>Custom product</strong> only when the item qualifies for the <code>identifier_exists=no</code> mapping. Keep the Shopify Brand and a clear Variant SKU complete.</td><td>No GTIN alone is not enough to suppress identifiers. If the item has an applicable Brand and MPN, supply those instead of using the no-identifiers flag. Private label or a gift bundle is not automatically exempt.</td></tr>
+          <tr><th scope="row">Internal SKU was entered as Barcode</th><td>Remove the internal value from Barcode and keep it in Variant SKU. Fill Barcode only if you verify the real GTIN for that item.</td><td>Do not pad an SKU with zeros or treat a blank Barcode as proof that no manufacturer GTIN exists.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="workflow">
+    <h2 id="workflow">4-Step Safe Fix Workflow in Shopify (Without Breaking Your Live Feed)</h2>
+    <ol class="steps">
+      <li><strong>Export and audit.</strong> Keep a complete Shopify product CSV as an untouched backup. In a working copy, find variants with missing Barcode, missing Variant SKU, or an internal SKU in Barcode. Match rows using the Handle and option values, and keep barcode cells as text so leading zeros survive.</li>
+      <li><strong>Split your catalog into two worksheets.</strong> Put variants with assigned manufacturer GTINs on one sheet and confirmed unassigned custom products on the other. Hold ambiguous items for verification rather than guessing.</li>
+      <li><strong>Correct only verified fields.</strong> Enter real manufacturer codes for assigned variants. For genuinely unassigned custom products, check eligibility and configure Custom product in Google &amp; YouTube where appropriate. Keep Brand and Variant SKU accurate. Never make up a barcode.</li>
+      <li><strong>Test a small sample, then validate in Merchant Center.</strong> Preview the diff, import a few variants, and confirm that Variant Price, inventory, and Handle did not change. Let the official channel sync, request a refresh or reprocessing if that source supports it, then check the submitted variant attributes and warning status before applying the remaining changes.</li>
+    </ol>
+  </section>
+  <section aria-labelledby="example">
+    <h2 id="example">Anonymized Illustrative Audit Example</h2>
+    <p class="example-label">Anonymized illustrative example. Not a real storefront, scan, or customer result.</p>
+    <div class="table-scroll" role="region" aria-label="Anonymized before and after audit examples" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Illustrative variant</th><th scope="col">Before</th><th scope="col">After owner verification</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Branded kitchen tool</th><td>Barcode blank; original manufacturer code verified on the packaging.</td><td>Enter that exact manufacturer GTIN in Barcode. No example barcode is supplied.</td></tr>
+          <tr><th scope="row">Replacement strap</th><td>An internal stock code is in Barcode.</td><td>Keep that code in Variant SKU only. Enter a Barcode only if a genuine assigned GTIN is confirmed.</td></tr>
+          <tr><th scope="row">Hand-assembled custom gift box</th><td>No assigned identifier after checking; Variant SKU missing.</td><td>Label as Custom product if it qualifies under Google’s rules, keep Brand accurate, and add a clear internal Variant SKU.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="next-steps">
+    <h2 id="next-steps">Next Steps &amp; Free No-Login Offline Diagnostic CTA</h2>
+    <p>CatalogHarbor’s offline diagnostic can list variants with missing barcodes or SKUs for you to verify. It does not invent GTINs, change Variant Price, inventory or Handle, or create or overwrite the official Google &amp; YouTube app feed source. Send a public storefront URL; no Shopify or Merchant Center login is required for the offline check.</p>
+    <p><a class="cta" href="mailto:tanlun678@gmail.com?subject=Free%20Offline%20Shopify%20GTIN%20%26%20Barcode%20Audit">Request a free offline GTIN &amp; barcode audit</a></p>
+    <p>See the <a href="/#sample">sample offline audit and CSV diff</a>, or compare it with the <a href="/#start">$29/mo Starter Repair plan</a>. The offline diagnostic is free; the paid plan is optional.</p>
+    <p class="related">Related guides: <a href="/guides/shopify-google-merchant-center-feed-fixes.html">Shopify Google Merchant Center feed fixes</a> and <a href="/guides/shopify-compare-at-price-gmc-sale-price-fixes.html">Shopify compare-at price and sale price fixes</a>.</p>
+  </section>
+</main>
+<footer>
+  <p><a href="/">CatalogHarbor</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  <p class="fine">Not affiliated with Google LLC or Shopify Inc. Product names describe compatibility.</p>
+</footer>
+</body>
+</html>
