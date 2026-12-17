@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Google Shopping Title Length, Policy &amp; GTIN Check-Digit Checker — CatalogHarbor</title>
+<meta name="description" content="Check Shopify Google Shopping titles against the 70-char preview cutoff, 150-char GMC limit, promotional text rules, compare-at prices, and official GS1 GTIN-8/12/13/14 Mod-10 check digits locally in your browser. Zero uploads.">
+<link rel="canonical" href="https://catalogharbor.romain-ai.com/tools/google-shopping-title-gtin-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Google Shopping Title Length, Policy &amp; GTIN Check-Digit Checker — CatalogHarbor">
+<meta property="og:description" content="Check Shopify Google Shopping titles against the 70-char preview cutoff, 150-char GMC limit, promotional text rules, compare-at prices, and official GS1 GTIN-8/12/13/14 Mod-10 check digits locally in your browser. Zero uploads.">
+<meta property="og:url" content="https://catalogharbor.romain-ai.com/tools/google-shopping-title-gtin-checker.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+header.nav .brand{color:var(--text);text-decoration:none}
+.tool-hero .privacy-pill{display:inline-block;margin:6px 0 4px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ok);font-size:13px;font-weight:600}
+.example-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.badge-synth{display:inline-block;font-size:12px;font-weight:700;color:#ffd479;border:1px solid #8a6a24;background:rgba(255,212,121,.08);border-radius:999px;padding:2px 10px}
+.preset-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.secondary{background:transparent;border-color:var(--line);color:var(--text)}
+.btn.preset-btn{background:transparent;border-color:var(--line);color:var(--muted);font-weight:500}
+.btn.preset-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.panel h3{margin-bottom:8px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}
+input[type="text"],textarea{width:100%;max-width:100%;background:#0c0e13;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;line-height:1.45}
+textarea{resize:vertical;min-height:92px}
+input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.field-hint{color:var(--muted);font-size:13px;margin:6px 0 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpi{background:#11141b;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.kpi-label{color:var(--muted);font-size:12px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.3px}
+.kpi-value{font-size:18px;font-weight:700;margin:0;overflow-wrap:anywhere}
+.progress-track{height:10px;background:#0c0e13;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 8px}
+.progress-bar{height:100%;width:0;background:var(--ok);transition:width .15s ease}
+.progress-bar[data-state="warn"]{background:#f5a623}
+.progress-bar[data-state="error"]{background:#ff5c5c}
+.preview-box{background:#11141b;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+.preview-label{color:var(--muted);font-size:12px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.3px}
+.preview-visible{margin:0;font-weight:600;overflow-wrap:anywhere}
+.preview-visible-wrap{border-right:3px solid var(--accent);padding-right:4px}
+.preview-folded{margin:8px 0 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere;display:block}
+.rule-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rule-item{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#11141b}
+.rule-item[data-status="error"]{border-left:3px solid #ff5c5c}
+.rule-item[data-status="warn"]{border-left:3px solid #f5a623}
+.rule-item[data-status="info"]{border-left:3px solid #4f8cff}
+.rule-item[data-status="pass"]{border-left:3px solid var(--ok)}
+.rule-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rule-label{font-size:14px;overflow-wrap:anywhere}
+.rule-message{margin:6px 0 0;color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.status-badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
+.status-error,.status-invalid_check_digit,.status-invalid_format,.status-invalid_length{color:#ff8080}
+.status-warn,.status-incomplete_prefix{color:#f5c26b}
+.status-info{color:#7fb0ff}
+.status-pass,.status-valid{color:var(--ok)}
+.shopping-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0;border:1px solid #d7dbe0;border-radius:12px;overflow:hidden;background:#fff;color:#202124;max-width:100%}
+.image-placeholder{background:linear-gradient(135deg,#eef1f5,#dfe5ec);min-height:145px;display:flex;align-items:center;justify-content:center;color:#5f6368;font-size:12px;text-align:center;padding:10px}
+.card-body{padding:12px;min-width:0}
+.card-brand{font-size:12px;color:#5f6368;margin:0 0 4px;letter-spacing:.2px;overflow-wrap:anywhere}
+.card-title{font-size:14px;line-height:1.35;margin:0 0 8px;overflow-wrap:anywhere}
+.price-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card-price{font-weight:700;color:#0b6b3a}
+.card-compare{text-decoration:line-through;color:#70757a;font-size:13px}
+.card-discount{font-size:12px;font-weight:700;color:#0b6b3a;background:#e6f4ea;border-radius:999px;padding:2px 8px}
+.card-warning{margin:8px 0 0;font-size:12px;font-weight:700;color:#b3261e;background:#fce8e6;border-radius:8px;padding:6px 8px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.safety-note{border-left:3px solid var(--ok);padding:10px 14px;background:rgba(46,204,113,.06);border-radius:0 8px 8px 0;font-size:14px;margin:14px 0}
+.error-box{color:#ff8080;border-left:3px solid #ff8080;padding:8px 12px;margin:10px 0 0;font-size:14px}
+.table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:16px}
+.gtin-table{width:100%;min-width:860px;border-collapse:collapse;font-size:13px;text-align:left}
+.gtin-table th,.gtin-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.gtin-table thead th{color:var(--muted);font-weight:600;border-top:0;white-space:nowrap}
+.cell-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cell-raw{overflow-wrap:anywhere;max-width:200px}
+.cell-action{min-width:240px;color:var(--muted)}
+.conversion-card{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:22px;margin:22px 0}
+.conversion-card h2{margin-bottom:10px}
+.conversion-card p{color:var(--muted)}
+.related-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
+footer .related-links{justify-content:center}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){
+  .tool-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  h2{font-size:22px}
+  .panel,.conversion-card{padding:14px}
+  .shopping-card{grid-template-columns:86px minmax(0,1fr)}
+  .btn-row .btn{width:100%}
+  .preset-row .btn{width:100%;text-align:left}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CatalogHarbor Free Google Shopping Title & GTIN Check-Digit Checker",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://catalogharbor.romain-ai.com/tools/google-shopping-title-gtin-checker.html"
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">CatalogHarbor</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/tools/shopify-gmc-csv-checker.html">CSV Checker</a>
+    <a href="#title-checker">Title Checker</a>
+    <a href="#gtin-checker">GTIN Checker</a>
+    <a href="/privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero tool-hero">
+    <p class="example-label">Free browser-local Google Shopping preflight</p>
+    <h1>Free Google Shopping Title &amp; GTIN Check-Digit Checker</h1>
+    <p class="sub">Catch 150-character title overruns, 70-character preview cutoffs, promotional text, fake compare-at discounts and invalid GS1 GTIN check digits before Google Merchant Center does. No account, no upload and no server processing.</p>
+    <p class="privacy-pill">100% browser-local — zero uploads, zero tracking</p>
+    <p class="fine">Everything on this page runs locally in your browser. You can confirm in the DevTools Network panel that checking titles and barcodes sends no data anywhere.</p>
+  </section>
+
+  <section id="title-checker" aria-labelledby="title-heading">
+    <h2 id="title-heading">Module A: Google Shopping Title &amp; Sale Price Checker</h2>
+    <p class="note">Six deterministic checks update live as you type. Review the exact rules below; no AI or external service is used.</p>
+    <div class="example-head">
+      <span class="badge-synth" id="synthetic-title-badge">Synthetic Example Data</span>
+      <span class="fine">All three presets use pure fictional brands and products. No real store data is included.</span>
+    </div>
+    <div class="preset-row" role="group" aria-label="Synthetic title presets">
+      <button type="button" class="btn preset-btn active" id="preset-1" data-preset="1" aria-pressed="true">Example 1: Over-Limit + Promo Caps</button>
+      <button type="button" class="btn preset-btn" id="preset-2" data-preset="2" aria-pressed="false">Example 2: Subtle Policy Flags</button>
+      <button type="button" class="btn preset-btn" id="preset-3" data-preset="3" aria-pressed="false">Example 3: Clean Compliant Listing</button>
+    </div>
+
+    <div class="tool-grid">
+      <div class="panel">
+        <div class="field">
+          <label for="title-input">Product Title</label>
+          <textarea id="title-input" rows="5" spellcheck="false" placeholder="Paste or type a product title…"></textarea>
+          <p class="field-hint">Edits refresh immediately — no submit button needed. Whitespace around the title is ignored for the 150-character count.</p>
+        </div>
+        <div class="field">
+          <label for="brand-input">Brand / Vendor <span class="fine">(optional)</span></label>
+          <input type="text" id="brand-input" autocomplete="off" placeholder="e.g. Northpine Home">
+          <p class="field-hint" id="brand-hint"></p>
+        </div>
+        <div class="tool-grid" style="margin:0">
+          <div class="field">
+            <label for="price-input">Variant Price</label>
+            <input type="text" id="price-input" inputmode="decimal" autocomplete="off" placeholder="29.99">
+          </div>
+          <div class="field">
+            <label for="compare-at-input">Compare-at Price <span class="fine">(optional)</span></label>
+            <input type="text" id="compare-at-input" inputmode="decimal" autocomplete="off" placeholder="e.g. 39.99">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kpi-grid" style="margin-top:0">
+          <div class="kpi">
+            <p class="kpi-label">Title length</p>
+            <p class="kpi-value" id="kpi-title-length">0 / 150 chars</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">70-char preview</p>
+            <p class="kpi-value" id="kpi-title-70">—</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">Compare-at price</p>
+            <p class="kpi-value" id="kpi-title-discount">—</p>
+          </div>
+        </div>
+        <div class="progress-track" id="title-progress" role="progressbar" aria-label="Title length against 150-character GMC limit" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0">
+          <div class="progress-bar" id="title-progress-bar" data-state="ok"></div>
+        </div>
+        <p class="field-hint" id="title-length-note"></p>
+        <div class="preview-box">
+          <p class="preview-label">First 70 characters (compact preview)</p>
+          <p class="preview-visible"><span class="preview-visible-wrap" id="preview-visible"></span></p>
+          <p class="preview-folded" id="preview-folded"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px">
+      <h3>6 deterministic title &amp; price checks</h3>
+      <p class="note" style="margin-top:0">Rules mirror common Google Merchant Center title and sale-price checks. They do not guarantee approval; always review the final title and pricing policy.</p>
+      <ul class="rule-list" id="rule-list"></ul>
+    </div>
+
+    <div class="tool-grid">
+      <div class="panel">
+        <h3>Suggested clean title</h3>
+        <p class="note" style="margin-top:0">Removes prohibited promotional phrases, repeated exclamation marks and decorative symbols, converts all-caps titles to safe Title Case (keeping abbreviations such as USB-C, LED, HD, 4K, XL, XXL, SPF, GMC and SKU), and truncates to 150 characters at a word boundary.</p>
+        <label for="clean-title-output">Clean title (review before applying)</label>
+        <textarea id="clean-title-output" rows="4" readonly spellcheck="false"></textarea>
+        <p class="field-hint" id="clean-title-note"></p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="copy-clean-title">Copy Clean Title</button>
+          <button type="button" class="btn secondary" id="apply-clean-title">Apply to Input</button>
+        </div>
+        <p class="field-hint" id="copy-status" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <h3>Google Shopping card preview</h3>
+        <p class="note" style="margin-top:0">Illustrative preview only. The title is cut at 70 characters; price, strike-through compare-at and fake-discount warnings update locally as you type.</p>
+        <div class="shopping-card" id="shopping-card" aria-label="Google Shopping product card preview">
+          <div class="image-placeholder" aria-hidden="true"><span>Product image</span></div>
+          <div class="card-body">
+            <p class="card-brand" id="card-brand">Your brand</p>
+            <p class="card-title" id="card-title">Product title preview</p>
+            <div class="price-row">
+              <span class="card-price" id="card-price">Price not set</span>
+              <span class="card-compare" id="card-compare" hidden></span>
+              <span class="card-discount" id="card-discount" hidden></span>
+            </div>
+            <p class="card-warning" id="card-warning" hidden></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gtin-checker" aria-labelledby="gtin-heading">
+    <h2 id="gtin-heading">Module B: GS1 GTIN / UPC / EAN / ITF-14 Check-Digit Checker</h2>
+    <p class="note">Official GS1 Mod-10 check-digit validation for GTIN-8 (EAN-8), GTIN-12 (UPC-A), GTIN-13 (EAN-13) and GTIN-14 (ITF-14). Supports single or batch multi-line checks, plus 7-digit and 11-digit prefixes that are missing their final check digit.</p>
+    <p class="safety-note"><strong>Never invent a fake GTIN.</strong> Check-digit calculation is only for verifying a manufacturer’s genuine printed barcode and troubleshooting Excel truncation or lost leading zeros. Always confirm against the physical packaging and the real manufacturer record.</p>
+    <div class="example-head">
+      <span class="badge-synth" id="synthetic-gtin-badge">Synthetic Demo Barcodes</span>
+      <span class="fine">Fictional demonstration values only; they are not real registered product identifiers.</span>
+    </div>
+    <div class="panel">
+      <label for="gtin-input">GTIN / UPC / EAN / ITF-14 barcodes — one per line, optional SKU prefix</label>
+      <textarea id="gtin-input" rows="8" spellcheck="false" placeholder="SKU-01, 012345678905"></textarea>
+      <p class="field-hint">Examples: <code>SKU-01, 012345678905</code> or a pure barcode such as <code>012345678905</code>. Up to 500 non-empty lines per check; leading apostrophes, spaces and hyphens are stripped before validation. Runs locally as you type.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="gtin-check">Check GTINs</button>
+        <button type="button" class="btn secondary" id="gtin-load-demo">Load Demo Barcodes</button>
+        <button type="button" class="btn secondary" id="download-gtin-csv" disabled>Download GTIN Check CSV</button>
+        <button type="button" class="btn secondary" id="gtin-clear">Clear</button>
+      </div>
+      <p class="error-box" id="gtin-error" role="alert" hidden></p>
+      <p class="field-hint" id="gtin-status" aria-live="polite"></p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <p class="kpi-label">Lines checked</p>
+        <p class="kpi-value" id="gtin-total">0</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">Valid check digits</p>
+        <p class="kpi-value" id="gtin-valid">0</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">Issues found</p>
+        <p class="kpi-value" id="gtin-issues">0</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">Missing check-digit prefixes</p>
+        <p class="kpi-value" id="gtin-prefixes">0</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="gtin-table" id="gtin-table">
+        <caption class="fine" style="text-align:left;padding:4px 2px 10px">Batch results update locally. Scroll the table horizontally on narrow screens.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">Input</th>
+            <th scope="col">Format</th>
+            <th scope="col">Normalized digits</th>
+            <th scope="col">Status</th>
+            <th scope="col">Expected check digit</th>
+            <th scope="col">Suggested action</th>
+          </tr>
+        </thead>
+        <tbody id="gtin-tbody"></tbody>
+      </table>
+    </div>
+    <p class="fine">Download GTIN Check CSV creates <code>catalogharbor-gtin-check.csv</code> entirely in your browser: columns Line, Raw Input, Normalized Digits, Format, Status, Expected Check Digit, Suggested Action. Formula-triggering cells are prefixed with an apostrophe and the file uses RFC-4180 quoting with CRLF line endings.</p>
+  </section>
+
+  <aside class="conversion-card" id="conversion-card" aria-labelledby="conversion-heading">
+    <h2 id="conversion-heading">Need to check your whole Shopify catalog, not just one SKU?</h2>
+    <p>CatalogHarbor offers a free no-login public catalog offline diagnostic, plus the Shopify app Starter Repair at $29/mo for up to 1,000 products with diff preview before changes and one-click rollback.</p>
+    <div class="btn-row">
+      <a class="btn" href="/tools/shopify-gmc-csv-checker.html">Check my whole Shopify CSV catalog</a>
+      <a class="btn secondary" id="audit-cta" href="mailto:tanlun678@gmail.com?subject=Free%20CatalogHarbor%20GMC%20Audit%20Request&amp;body=Please%20reply%20with%20your%20public%20Shopify%20store%20domain%20so%20we%20can%20run%20a%20free%20offline%20catalog%20audit.">Request a free GMC audit by email</a>
+    </div>
+    <p class="fine">The email button inserts only anonymous summary counts from this page and asks you to type your store domain. It never includes product titles, SKUs, handles, barcodes or pasted rows.</p>
+    <p class="fine">Upload a full Shopify Products CSV to the <a href="/tools/shopify-gmc-csv-checker.html">free browser-side GMC CSV checker</a>, or learn more on the <a href="/">CatalogHarbor homepage</a>.</p>
+  </aside>
+
+  <section id="privacy-limits" aria-labelledby="privacy-heading">
+    <h2 id="privacy-heading">Private by design, with clear limits</h2>
+    <p>This page runs 100% browser-local: zero uploads, zero tracking, no third-party scripts and no network requests while you type. You can verify in the DevTools Network panel that checking titles, prices and barcodes sends no data anywhere.</p>
+    <p class="fine">Limits: these deterministic checks cannot test how Google Merchant Center reviews your account and do not guarantee approval. GTIN check-digit validation confirms format and check digit only, not whether a code is registered to a company or matches a live product. It never invents a GTIN. Only genuine manufacturer identifiers should be used; products without identifiers should follow Google’s identifier guidelines rather than using a made-up code.</p>
+  </section>
+
+  <section id="more-links" aria-labelledby="more-links-heading">
+    <h2 id="more-links-heading">More CatalogHarbor GMC tools &amp; guides</h2>
+    <div class="related-links">
+      <a href="/">CatalogHarbor home</a>
+      <a href="/tools/shopify-gmc-csv-checker.html">Free Shopify GMC CSV Checker</a>
+      <a href="/guides/shopify-google-merchant-center-feed-fixes.html">Shopify Google Merchant Center feed fixes</a>
+      <a href="/guides/shopify-compare-at-price-gmc-sale-price-fixes.html">Shopify compare-at price and sale price fixes</a>
+      <a href="/guides/shopify-missing-gtin-barcode-gmc-fix.html">Fix missing Shopify GTINs and barcodes</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="related-links" aria-label="Related tools and guides">
+    <a href="/">CatalogHarbor home</a>
+    <a href="/tools/shopify-gmc-csv-checker.html">Free GMC CSV Checker</a>
+    <a href="/guides/shopify-google-merchant-center-feed-fixes.html">GMC feed fixes guide</a>
+    <a href="/guides/shopify-compare-at-price-gmc-sale-price-fixes.html">Compare-at price guide</a>
+    <a href="/guides/shopify-missing-gtin-barcode-gmc-fix.html">Missing GTIN &amp; barcode guide</a>
+  </nav>
+  <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  <p class="fine">Not affiliated with Google LLC or Shopify Inc. Google Shopping, Merchant Center and Shopify are trademarks of their owners, named only to describe compatibility.</p>
+</footer>
+
+<script>
+(function (global) {
+  'use strict';
+
+  var GTIN_LIMIT = 500;
+  var GTIN_HEADER = ['Line', 'Raw Input', 'Normalized Digits', 'Format', 'Status', 'Expected Check Digit', 'Suggested Action'];
+
+  var PROMO_RULES = [
+    { id: 'free_shipping', pattern: /\bfree[\s-]+shipping\b/gi, label: 'free shipping' },
+    { id: 'best_seller', pattern: /\bbest[\s-]+seller\b/gi, label: 'best seller' },
+    { id: 'bestseller', pattern: /\bbestseller\b/gi, label: 'bestseller' },
+    { id: 'buy_one_get_one', pattern: /\bbuy[\s-]+one[\s-]+get[\s-]+one\b/gi, label: 'buy one get one' },
+    { id: 'bogo', pattern: /\bbogo\b/gi, label: 'bogo' },
+    { id: 'limited_time', pattern: /\blimited[\s-]+time\b/gi, label: 'limited time' },
+    { id: 'clearance', pattern: /\bclearance\b/gi, label: 'clearance' },
+    { id: 'discount', pattern: /\bdiscount\b/gi, label: 'discount' },
+    { id: 'cheap', pattern: /\bcheap\b/gi, label: 'cheap' },
+    { id: 'guaranteed', pattern: /\bguaranteed\b/gi, label: 'guaranteed' },
+    { id: 'sale', pattern: /\bsale\b/gi, label: 'sale' },
+    { id: 'promo', pattern: /\bpromo\b/gi, label: 'promo' },
+    { id: 'percent_off', pattern: /\b\d+(?:\.\d+)?\s*%\s*off\b/gi, label: '% off' },
+    { id: 'save_dollars', pattern: /\bsave\s+\$\s*\d+(?:\.\d+)?\b/gi, label: 'save $' }
+  ];
+
+  var DECORATIVE_PATTERNS = [
+    { id: 'repeat_exclamation', pattern: /!{2,}/g, label: 'repeated exclamation marks' },
+    { id: 'repeat_star', pattern: /★{2,}/g, label: 'decorative stars' },
+    { id: 'repeat_fire', pattern: /🔥{2,}/gu, label: 'fire emoji' },
+    { id: 'bracket_decoration', pattern: /[【】]/g, label: 'decorative brackets' }
+  ];
+
+  var SAFE_ABBREVIATIONS = {
+    USB: true, 'USB-C': true, LED: true, HD: true, '4K': true, XL: true,
+    XXL: true, SPF: true, GMC: true, SKU: true
+  };
+
+  var PRESETS = [
+    {
+      id: '1',
+      name: 'Example 1: Over-Limit + Promo Caps',
+      brand: 'Northpine Home',
+      price: '29.99',
+      compareAt: '24.99',
+      title: 'Northpine Home Portable USB-C LED Camping Lantern with 3000mAh Rechargeable Battery, 4 Light Modes, IPX5 Waterproof, Foldable Hook and SOS Emergency Flashlight for Outdoor Tent Hiking Backpacking FREE SHIPPING!!! 50% OFF'
+    },
+    {
+      id: '2',
+      name: 'Example 2: Subtle Policy Flags',
+      brand: 'Harborline Gear',
+      price: '49.99',
+      compareAt: '59.99',
+      title: 'Harborline Gear Insulated Stainless Steel Water Bottle  BEST SELLER!! Leakproof Lid, 24-Hour Cold Retention, 32 oz, Matte Navy'
+    },
+    {
+      id: '3',
+      name: 'Example 3: Clean Compliant Listing',
+      brand: 'Cedarleaf Goods',
+      price: '89.99',
+      compareAt: '109.99',
+      title: 'Cedarleaf Goods Ceramic Pour-Over Coffee Set, 2-Cup'
+    }
+  ];
+
+  var GTIN_DEMO_INPUT = "SKU-01, 012345678905\nSKU-02, 5901234123450\nSKU-03, 01234567890\n'012345678905\nSKU-05, ABC-123-XYZ";
+
+  function trimText(value) {
+    return value == null ? '' : String(value).trim();
+  }
+
+  function countAsciiLetters(text) {
+    var matches = String(text || '').match(/[A-Za-z]/g);
+    return matches ? matches.length : 0;
+  }
+
+  function isAllCapsTitle(text) {
+    var value = trimText(text);
+    var letters = countAsciiLetters(value);
+    if (letters < 12) return false;
+    var upper = (value.match(/[A-Z]/g) || []).length;
+    return upper / letters >= 0.85;
+  }
+
+  function findPromoMatches(text) {
+    var value = String(text || '');
+    var found = [];
+    var seen = {};
+    var i, j, m, rule;
+    for (i = 0; i < PROMO_RULES.length; i++) {
+      rule = PROMO_RULES[i];
+      rule.pattern.lastIndex = 0;
+      m = rule.pattern.exec(value);
+      if (m) {
+        if (!seen[rule.id]) {
+          seen[rule.id] = true;
+          found.push({ id: rule.id, label: rule.label, text: m[0] });
+        }
+        rule.pattern.lastIndex = 0;
+      }
+    }
+    for (j = 0; j < DECORATIVE_PATTERNS.length; j++) {
+      rule = DECORATIVE_PATTERNS[j];
+      rule.pattern.lastIndex = 0;
+      m = rule.pattern.exec(value);
+      if (m) {
+        if (!seen[rule.id]) {
+          seen[rule.id] = true;
+          found.push({ id: rule.id, label: rule.label, text: m[0] });
+        }
+        rule.pattern.lastIndex = 0;
+      }
+    }
+    return found;
+  }
+
+  function removePromoText(text) {
+    var value = String(text || '');
+    var i;
+    for (i = 0; i < PROMO_RULES.length; i++) {
+      value = value.replace(PROMO_RULES[i].pattern, ' ');
+    }
+    for (i = 0; i < DECORATIVE_PATTERNS.length; i++) {
+      value = value.replace(DECORATIVE_PATTERNS[i].pattern, ' ');
+    }
+    value = value.replace(/[ \t]+/g, ' ');
+    value = value.replace(/\s+([,.;:!?])/g, '$1');
+    value = value.replace(/([,;|])\s*(?=[,;|])/g, '');
+    value = value.replace(/([,;|])(?:\s*[,;|])+/g, '$1');
+    value = value.replace(/^[\s,;|/–—-]+/, '');
+    value = value.replace(/[\s,;|/–—-]+$/, '');
+    value = value.replace(/ {2,}/g, ' ');
+    return value.trim();
+  }
+
+  function titleCaseWord(word) {
+    if (!word) return word;
+    var m = word.match(/^([("'“‘]*)([A-Za-z0-9][A-Za-z0-9-]*)([.,;:!?)"”’]*)$/);
+    if (!m) {
+      return word.replace(/[A-Za-z][A-Za-z0-9-]*/g, function (part) { return titleCaseWord(part); });
+    }
+    var lead = m[1], core = m[2], tail = m[3];
+    var upperCore = core.toUpperCase();
+    if (SAFE_ABBREVIATIONS[upperCore]) return lead + upperCore + tail;
+    if (core.indexOf('-') !== -1) {
+      var pieces = core.split('-').map(function (piece) {
+        if (!piece) return piece;
+        var pieceUpper = piece.toUpperCase();
+        if (SAFE_ABBREVIATIONS[pieceUpper]) return pieceUpper;
+        if (/[0-9]/.test(piece)) return piece;
+        return piece.charAt(0).toUpperCase() + piece.slice(1).toLowerCase();
+      });
+      return lead + pieces.join('-') + tail;
+    }
+    if (/[0-9]/.test(core)) return lead + upperCore + tail;
+    return lead + core.charAt(0).toUpperCase() + core.slice(1).toLowerCase() + tail;
+  }
+
+  function toSafeTitleCase(text) {
+    return String(text || '').split(/\s+/).filter(Boolean).map(titleCaseWord).join(' ');
+  }
+
+  function truncateAtWordBoundary(text, maxLength) {
+    var value = String(text || '');
+    if (value.length <= maxLength) return value;
+    var candidate = value.slice(0, maxLength);
+    var lastSpace = candidate.lastIndexOf(' ');
+    if (lastSpace > 0) {
+      candidate = candidate.slice(0, lastSpace);
+    }
+    candidate = candidate.replace(/[\s,;:|/–—-]+$/, '').trim();
+    if (!candidate) candidate = value.slice(0, maxLength).trim();
+    return candidate.length <= maxLength ? candidate : candidate.slice(0, maxLength);
+  }
+
+  function cleanTitle(rawTitle) {
+    var raw = trimText(rawTitle);
+    if (!raw) return '';
+    var wasAllCaps = isAllCapsTitle(raw);
+    var cleaned = removePromoText(raw);
+    if (wasAllCaps) {
+      cleaned = toSafeTitleCase(cleaned);
+    }
+    cleaned = cleaned.replace(/\s+/g, ' ').trim();
+    if (cleaned.length > 150) {
+      cleaned = truncateAtWordBoundary(cleaned, 150);
+    }
+    return cleaned;
+  }
+
+  function parseMoney(value) {
+    var raw = trimText(value);
+    if (!raw) return null;
+    var cleaned = raw.replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    if (!/^-?\d+(?:\.\d+)?$/.test(cleaned)) return NaN;
+    var parsed = Number(cleaned);
+    return Number.isFinite(parsed) ? parsed : NaN;
+  }
+
+  function formatMoney(value) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) return '';
+    return '$' + value.toFixed(2);
+  }
+
+  function formatPercent(value) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) return '';
+    var rounded = Math.round(value * 10) / 10;
+    var text = rounded.toFixed(1);
+    if (text.slice(-2) === '.0') text = text.slice(0, -2);
+    return text + '%';
+  }
+
+  function evaluateCompareAt(priceRaw, compareAtRaw) {
+    var priceValue = parseMoney(priceRaw);
+    var compareValue = parseMoney(compareAtRaw);
+    var priceValid = typeof priceValue === 'number' && Number.isFinite(priceValue) && priceValue > 0;
+    var compareProvided = trimText(compareAtRaw) !== '';
+    var compareValid = compareProvided && typeof compareValue === 'number' && Number.isFinite(compareValue) && compareValue > 0;
+    var discountPercent = null;
+    var discountText = '';
+    var status = 'pass';
+    var message = '';
+
+    if (!compareProvided) {
+      message = 'No compare-at price entered. Leave it empty when there is no genuine regular price.';
+    } else if (!compareValid) {
+      status = 'error';
+      message = 'Compare-at Price must be a positive number greater than 0. Invalid value flagged as a fake or broken discount.';
+    } else if (priceValid && compareValue <= priceValue) {
+      status = 'error';
+      message = 'Compare-at Price (' + formatMoney(compareValue) + ') is less than or equal to Variant Price (' + formatMoney(priceValue) + '). Google Merchant Center treats this as an invalid sale price / fake discount.';
+    } else if (priceValid && compareValue > priceValue) {
+      discountPercent = ((compareValue - priceValue) / compareValue) * 100;
+      discountText = formatPercent(discountPercent);
+      message = 'Genuine discount: Compare-at ' + formatMoney(compareValue) + ' is above Variant Price ' + formatMoney(priceValue) + ' (' + discountText + ' off).';
+    } else {
+      message = 'Compare-at Price is positive. Enter a positive Variant Price to verify the discount.';
+    }
+
+    return {
+      priceRaw: trimText(priceRaw),
+      compareAtRaw: trimText(compareAtRaw),
+      priceValue: priceValid ? priceValue : null,
+      compareAtValue: compareValid ? compareValue : null,
+      priceValid: priceValid,
+      compareAtProvided: compareProvided,
+      compareAtValid: compareValid,
+      compareAtPositive: compareValid,
+      invalidCompareAt: compareProvided && !compareValid,
+      fakeDiscount: compareProvided && priceValid && compareValid && compareValue <= priceValue,
+      discountPercent: discountPercent,
+      discountText: discountText,
+      status: status,
+      message: message
+    };
+  }
+
+  function analyzeTitle(input) {
+    input = input || {};
+    var rawTitle = input.title == null ? '' : String(input.title);
+    var brand = trimText(input.brand);
+    var trimmed = rawTitle.trim();
+    var length = trimmed.length;
+    var over150 = length > 150;
+    var inCutoffRange = length >= 71 && length <= 150;
+    var visible = trimmed.slice(0, 70);
+    var folded = trimmed.length > 70 ? trimmed.slice(70) : '';
+    var promoMatches = findPromoMatches(trimmed);
+    var allCaps = isAllCapsTitle(trimmed);
+    var leadingTrailingWhitespace = rawTitle !== trimmed;
+    var internalWhitespaceNoise = /\s{2,}/.test(trimmed) || /[\r\n\t]/.test(trimmed);
+    var whitespaceNoise = leadingTrailingWhitespace || internalWhitespaceNoise;
+    var priceCheck = evaluateCompareAt(input.price, input.compareAt);
+    var brandHint = '';
+    if (!brand) {
+      brandHint = 'Brand / Vendor is empty. Add it to check whether the title includes the brand name.';
+    } else if (trimmed && trimmed.toLowerCase().indexOf(brand.toLowerCase()) === -1) {
+      brandHint = 'Brand / Vendor "' + brand + '" does not appear in the title. Consider adding it near the start.';
+    } else if (trimmed) {
+      brandHint = 'Brand / Vendor appears in the title.';
+    }
+
+    var rules = [];
+    rules.push({
+      id: 'title_over_150',
+      label: '150-character GMC limit',
+      severity: 'error',
+      status: over150 ? 'error' : 'pass',
+      message: over150
+        ? 'Title is ' + length + ' characters after trim, which exceeds the 150-character Google Merchant Center limit by ' + (length - 150) + '.'
+        : 'Title is ' + length + ' characters after trim, within the 150-character Google Merchant Center limit.'
+    });
+    rules.push({
+      id: 'mobile_cutoff_70',
+      label: '70-character mobile preview cutoff',
+      severity: 'info',
+      status: inCutoffRange ? 'info' : 'pass',
+      message: inCutoffRange
+        ? 'Titles between 71 and 150 characters may be cut off in compact Shopping previews. Keep the brand, core product name, size and color inside the first 70 characters.'
+        : (over150
+          ? 'Title already exceeds 150 characters; shorten it first and keep key details inside the first 70 characters.'
+          : (length === 0 ? 'Enter a product title to preview the first 70 characters.' : 'Title fits within the first 70 characters, so the full preview stays visible in compact placements.'))
+    });
+    rules.push({
+      id: 'title_all_caps',
+      label: 'No ALL CAPS titles',
+      severity: 'error',
+      status: allCaps ? 'error' : 'pass',
+      message: allCaps
+        ? 'Title is mostly uppercase (at least 12 ASCII letters with 85%+ uppercase). GMC editorial rules reject all-caps titles; use normal Title Case.'
+        : 'Title uses normal capitalization and avoids an all-caps editorial rejection.'
+    });
+    rules.push({
+      id: 'promotional_text',
+      label: 'No promotional text or decorative symbols',
+      severity: 'error',
+      status: promoMatches.length ? 'error' : 'pass',
+      message: promoMatches.length
+        ? 'Found prohibited promotional text or decorative symbols: ' + promoMatches.map(function (item) { return item.label; }).join(', ') + '. Remove these from the product title.'
+        : 'No prohibited promotional phrases, repeated exclamation marks or decorative symbols found.'
+    });
+    rules.push({
+      id: 'whitespace_noise',
+      label: 'Clean whitespace',
+      severity: 'warn',
+      status: whitespaceNoise ? 'warn' : 'pass',
+      message: whitespaceNoise
+        ? 'Extra leading/trailing whitespace or repeated internal spaces/newlines found. Clean the title to single spaces.'
+        : 'No extra leading/trailing whitespace or repeated internal spaces/newlines found.'
+    });
+    rules.push({
+      id: 'invalid_compare_at_price',
+      label: 'Valid compare-at price',
+      severity: 'error',
+      status: priceCheck.status,
+      message: priceCheck.message
+    });
+
+    var cleanedTitle = cleanTitle(rawTitle);
+    var errorCount = rules.filter(function (r) { return r.status === 'error'; }).length;
+    var warnCount = rules.filter(function (r) { return r.status === 'warn'; }).length;
+    var infoCount = rules.filter(function (r) { return r.status === 'info'; }).length;
+
+    return {
+      rawTitle: rawTitle,
+      trimmedTitle: trimmed,
+      brand: brand,
+      brandHint: brandHint,
+      length: length,
+      over150: over150,
+      inCutoffRange: inCutoffRange,
+      cutoff70: { active: inCutoffRange, visible: visible, folded: folded },
+      allCaps: allCaps,
+      promoMatches: promoMatches,
+      whitespaceNoise: whitespaceNoise,
+      leadingTrailingWhitespace: leadingTrailingWhitespace,
+      internalWhitespaceNoise: internalWhitespaceNoise,
+      price: priceCheck,
+      rules: rules,
+      cleanedTitle: cleanedTitle,
+      cleanedLength: cleanedTitle.length,
+      totalErrors: errorCount,
+      totalWarnings: warnCount,
+      totalInfos: infoCount,
+      totalFlags: errorCount + warnCount
+    };
+  }
+
+  function normalizeGtinToken(code) {
+    return String(code == null ? '' : code).trim().replace(/^['\u2019]+/, '').replace(/[\s-]+/g, '');
+  }
+
+  function computeGs1CheckDigit(digits) {
+    var body = String(digits || '');
+    var sum = 0;
+    for (var i = 0; i < body.length; i++) {
+      var digit = body.charCodeAt(body.length - 1 - i) - 48;
+      var weight = (i % 2 === 0) ? 3 : 1;
+      sum += digit * weight;
+    }
+    return String((10 - (sum % 10)) % 10);
+  }
+
+  function gtinFormatForLength(length) {
+    if (length === 8) return 'GTIN-8 (EAN-8)';
+    if (length === 12) return 'GTIN-12 (UPC-A)';
+    if (length === 13) return 'GTIN-13 (EAN-13)';
+    if (length === 14) return 'GTIN-14 (ITF-14)';
+    if (length === 7) return 'GTIN-8 (EAN-8)';
+    if (length === 11) return 'GTIN-12 (UPC-A)';
+    return 'Unsupported length';
+  }
+
+  function checkGtin(code) {
+    var digits = normalizeGtinToken(code);
+    if (!digits) {
+      return {
+        normalized: '', length: 0, format: 'Unsupported', status: 'invalid_format',
+        expectedCheckDigit: '', suggestedAction: 'Enter a numeric barcode.', completeCode: ''
+      };
+    }
+    if (!/^\d+$/.test(digits)) {
+      return {
+        normalized: digits, length: digits.length, format: 'Not numeric', status: 'invalid_format',
+        expectedCheckDigit: '', suggestedAction: 'Use digits only. Strip letters and symbols before checking a GTIN.', completeCode: ''
+      };
+    }
+    var len = digits.length;
+    if (len === 8 || len === 12 || len === 13 || len === 14) {
+      var expected = computeGs1CheckDigit(digits.slice(0, len - 1));
+      var entered = digits.charAt(len - 1);
+      var format = gtinFormatForLength(len);
+      if (entered === expected) {
+        return {
+          normalized: digits, length: len, format: format, status: 'valid',
+          expectedCheckDigit: expected,
+          suggestedAction: 'Format and check digit are valid. Use the genuine printed GTIN.', completeCode: digits
+        };
+      }
+      return {
+        normalized: digits, length: len, format: format, status: 'invalid_check_digit',
+        expectedCheckDigit: expected,
+        suggestedAction: 'Check digit mismatch: entered ' + entered + ', expected ' + expected + '. Re-check the printed barcode; do not guess or alter packaging.', completeCode: ''
+      };
+    }
+    if (len === 7 || len === 11) {
+      var prefixExpected = computeGs1CheckDigit(digits);
+      var complete = digits + prefixExpected;
+      return {
+        normalized: digits, length: len, format: gtinFormatForLength(len), status: 'incomplete_prefix',
+        expectedCheckDigit: prefixExpected,
+        suggestedAction: 'Missing final check digit. Verify candidate ' + complete + ' (check digit ' + prefixExpected + ') against the physical packaging; never invent a GTIN.', completeCode: complete
+      };
+    }
+    return {
+      normalized: digits, length: len, format: 'Unsupported (' + len + ' digits)', status: 'invalid_length',
+      expectedCheckDigit: '',
+      suggestedAction: 'Supported lengths are GTIN-8, GTIN-12, GTIN-13 and GTIN-14, plus 7-digit (GTIN-8) and 11-digit (GTIN-12) prefixes missing their check digit.', completeCode: ''
+    };
+  }
+
+  function parseGtinLine(line) {
+    var raw = String(line == null ? '' : line).trim();
+    var sku = '';
+    var code = raw;
+    var match = raw.match(/^(.*)[,\t]\s*([^,\t]*)$/);
+    if (match) {
+      sku = match[1].trim();
+      code = match[2].trim();
+    }
+    var result = checkGtin(code);
+    return {
+      rawInput: raw,
+      sku: sku,
+      normalized: result.normalized,
+      length: result.length,
+      format: result.format,
+      status: result.status,
+      expectedCheckDigit: result.expectedCheckDigit,
+      suggestedAction: result.suggestedAction,
+      completeCode: result.completeCode
+    };
+  }
+
+  function checkGtins(inputText, maxLines) {
+    var limit = typeof maxLines === 'number' && maxLines > 0 ? maxLines : GTIN_LIMIT;
+    var lines = String(inputText == null ? '' : inputText).split(/\r?\n/);
+    var rows = [];
+    var nonEmptyCount = 0;
+    var truncated = false;
+    for (var i = 0; i < lines.length; i++) {
+      if (!lines[i].trim()) continue;
+      nonEmptyCount++;
+      if (rows.length >= limit) {
+        truncated = true;
+        continue;
+      }
+      var row = parseGtinLine(lines[i]);
+      row.line = i + 1;
+      rows.push(row);
+    }
+    var summary = {
+      total: rows.length,
+      valid: 0,
+      invalidCheckDigit: 0,
+      incompletePrefix: 0,
+      invalidFormat: 0,
+      invalidLength: 0,
+      issues: 0
+    };
+    rows.forEach(function (row) {
+      if (row.status === 'valid') summary.valid++;
+      else if (row.status === 'invalid_check_digit') summary.invalidCheckDigit++;
+      else if (row.status === 'incomplete_prefix') summary.incompletePrefix++;
+      else if (row.status === 'invalid_format') summary.invalidFormat++;
+      else if (row.status === 'invalid_length') summary.invalidLength++;
+    });
+    summary.issues = rows.length - summary.valid;
+    return {
+      rows: rows,
+      nonEmptyCount: nonEmptyCount,
+      processedCount: rows.length,
+      truncated: truncated,
+      limit: limit,
+      summary: summary
+    };
+  }
+
+  function neutralizeFormulaCell(value) {
+    var text = value == null ? '' : String(value);
+    if (/^[=+\-@\t\r]/.test(text)) return "'" + text;
+    return text;
+  }
+
+  function escapeCsvCell(value) {
+    var text = neutralizeFormulaCell(value);
+    if (/[",\r\n]/.test(text)) {
+      return '"' + text.replace(/"/g, '""') + '"';
+    }
+    return text;
+  }
+
+  function buildGtinCsv(rows) {
+    var lines = [GTIN_HEADER.map(escapeCsvCell).join(',')];
+    (rows || []).forEach(function (row) {
+      lines.push([
+        row.line,
+        row.rawInput,
+        row.normalized,
+        row.format,
+        row.status,
+        row.expectedCheckDigit,
+        row.suggestedAction
+      ].map(escapeCsvCell).join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  global.CH_TITLE_GTIN = {
+    GTIN_LIMIT: GTIN_LIMIT,
+    GTIN_HEADER: GTIN_HEADER,
+    PRESETS: PRESETS,
+    GTIN_DEMO_INPUT: GTIN_DEMO_INPUT,
+    SAFE_ABBREVIATIONS: SAFE_ABBREVIATIONS,
+    trimText: trimText,
+    isAllCapsTitle: isAllCapsTitle,
+    findPromoMatches: findPromoMatches,
+    cleanTitle: cleanTitle,
+    toSafeTitleCase: toSafeTitleCase,
+    truncateAtWordBoundary: truncateAtWordBoundary,
+    parseMoney: parseMoney,
+    formatMoney: formatMoney,
+    formatPercent: formatPercent,
+    evaluateCompareAt: evaluateCompareAt,
+    analyzeTitle: analyzeTitle,
+    normalizeGtinToken: normalizeGtinToken,
+    computeGs1CheckDigit: computeGs1CheckDigit,
+    checkGtin: checkGtin,
+    parseGtinLine: parseGtinLine,
+    checkGtins: checkGtins,
+    neutralizeFormulaCell: neutralizeFormulaCell,
+    escapeCsvCell: escapeCsvCell,
+    buildGtinCsv: buildGtinCsv
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+(function () {
+  'use strict';
+
+  var api = globalThis.CH_TITLE_GTIN;
+  if (!api) return;
+
+  var STATUS_LABELS = {
+    valid: 'Valid',
+    invalid_check_digit: 'Invalid check digit',
+    incomplete_prefix: 'Incomplete prefix',
+    invalid_format: 'Invalid format',
+    invalid_length: 'Invalid length'
+  };
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function clearNode(node) {
+    if (!node) return;
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function make(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined && text !== null) el.textContent = String(text);
+    return el;
+  }
+
+  var titleInput = byId('title-input');
+  var brandInput = byId('brand-input');
+  var priceInput = byId('price-input');
+  var compareAtInput = byId('compare-at-input');
+  var cleanOutput = byId('clean-title-output');
+  var ruleList = byId('rule-list');
+  var gtinInput = byId('gtin-input');
+  var gtinTbody = byId('gtin-tbody');
+  var downloadGtinBtn = byId('download-gtin-csv');
+  var auditCta = byId('audit-cta');
+
+  var lastTitleResult = null;
+  var lastGtinResult = null;
+
+  function updateAuditMailto() {
+    if (!auditCta) return;
+    var titleFlags = lastTitleResult ? (lastTitleResult.totalErrors + lastTitleResult.totalWarnings) : 0;
+    var gtinLines = lastGtinResult ? lastGtinResult.processedCount : 0;
+    var gtinIssues = lastGtinResult ? lastGtinResult.summary.issues : 0;
+    var body = 'Hi CatalogHarbor,\n\n'
+      + 'I checked my catalog locally in my browser.\n\n'
+      + 'Anonymous summary counts only:\n'
+      + '- Title flags: ' + titleFlags + '\n'
+      + '- GTIN lines checked: ' + gtinLines + '\n'
+      + '- GTIN issues: ' + gtinIssues + '\n\n'
+      + 'Please run a free offline catalog audit for my public Shopify store domain: [type your store domain here]\n';
+    auditCta.href = 'mailto:tanlun678@gmail.com?subject='
+      + encodeURIComponent('Free CatalogHarbor GMC Audit Request')
+      + '&body=' + encodeURIComponent(body);
+  }
+
+  function updateTitle() {
+    var res = api.analyzeTitle({
+      title: titleInput.value,
+      brand: brandInput.value,
+      price: priceInput.value,
+      compareAt: compareAtInput.value
+    });
+    lastTitleResult = res;
+
+    byId('kpi-title-length').textContent = res.length + ' / 150 chars';
+    byId('kpi-title-70').textContent = res.length > 70
+      ? (res.over150 ? 'Over 150 & 70 cutoff' : 'Folded after 70 chars')
+      : 'Fits in first 70 chars';
+    if (res.price.invalidCompareAt || res.price.fakeDiscount) {
+      byId('kpi-title-discount').textContent = res.price.fakeDiscount ? 'Fake discount flagged' : 'Invalid compare-at price';
+    } else if (res.price.discountText) {
+      byId('kpi-title-discount').textContent = 'Real discount: ' + res.price.discountText;
+    } else {
+      byId('kpi-title-discount').textContent = 'No valid discount to show';
+    }
+
+    var progress = byId('title-progress-bar');
+    var width = Math.max(0, Math.min(100, (res.length / 150) * 100));
+    progress.style.width = width.toFixed(2) + '%';
+    progress.dataset.state = res.over150 ? 'error' : (res.length > 70 ? 'warn' : 'ok');
+    progress.parentNode.setAttribute('aria-valuenow', String(res.length));
+    byId('title-length-note').textContent = res.over150
+      ? 'Over the 150-character GMC limit by ' + (res.length - 150) + ' characters.'
+      : (res.length === 0 ? 'Enter a product title to start the local check.' : (150 - res.length) + ' characters remaining under the 150-character limit.');
+
+    byId('preview-visible').textContent = res.cutoff70.visible || 'Your first 70 characters will appear here.';
+    byId('preview-folded').textContent = res.cutoff70.folded
+      ? res.cutoff70.folded
+      : (res.cutoff70.visible ? 'No folded text — the whole title fits in the 70-character preview.' : 'No folded text to show.');
+    byId('brand-hint').textContent = res.brandHint;
+
+    clearNode(ruleList);
+    res.rules.forEach(function (rule) {
+      var li = make('li', 'rule-item');
+      li.id = 'rule-' + rule.id;
+      li.dataset.ruleId = rule.id;
+      li.dataset.status = rule.status;
+      var head = make('div', 'rule-head');
+      var label = make('strong', 'rule-label', rule.label);
+      var badge = make('span', 'status-badge status-' + rule.status, rule.status === 'pass' ? 'Pass' : (rule.status === 'error' ? 'Error' : (rule.status === 'warn' ? 'Warning' : 'Info')));
+      head.appendChild(label);
+      head.appendChild(badge);
+      var msg = make('p', 'rule-message', rule.message);
+      li.appendChild(head);
+      li.appendChild(msg);
+      ruleList.appendChild(li);
+    });
+
+    cleanOutput.value = res.cleanedTitle;
+    byId('clean-title-note').textContent = res.cleanedTitle
+      ? (res.cleanedTitle === res.trimmedTitle
+        ? 'Already clean at ' + res.cleanedLength + ' characters. No automatic changes were needed.'
+        : 'Clean title: ' + res.length + ' chars → ' + res.cleanedLength + ' chars. Promotional text, decorative punctuation, all-caps styling or extra spaces are cleaned locally; review before applying.')
+      : 'Enter a title to generate a suggested clean version.';
+    byId('copy-clean-title').disabled = !res.cleanedTitle;
+    byId('apply-clean-title').disabled = !res.cleanedTitle;
+
+    byId('card-brand').textContent = res.brand || 'Your brand';
+    byId('card-title').textContent = res.trimmedTitle
+      ? res.trimmedTitle.slice(0, 70) + (res.length > 70 ? '…' : '')
+      : 'Product title preview';
+    var priceEl = byId('card-price');
+    var compareEl = byId('card-compare');
+    var discountEl = byId('card-discount');
+    var warnEl = byId('card-warning');
+
+    if (res.price.priceValid) {
+      priceEl.textContent = api.formatMoney(res.price.priceValue);
+    } else if (res.price.priceRaw) {
+      priceEl.textContent = 'Price invalid';
+    } else {
+      priceEl.textContent = 'Price not set';
+    }
+
+    compareEl.hidden = true;
+    discountEl.hidden = true;
+    warnEl.hidden = true;
+    compareEl.textContent = '';
+    discountEl.textContent = '';
+    warnEl.textContent = '';
+
+    if (res.price.compareAtProvided) {
+      if (res.price.compareAtValid && res.price.priceValid && res.price.compareAtValue > res.price.priceValue) {
+        compareEl.textContent = api.formatMoney(res.price.compareAtValue);
+        compareEl.hidden = false;
+        discountEl.textContent = 'Save ' + res.price.discountText;
+        discountEl.hidden = false;
+      } else {
+        warnEl.textContent = res.price.fakeDiscount
+          ? 'Fake discount flagged: compare-at ≤ price'
+          : 'Invalid compare-at price';
+        warnEl.hidden = false;
+      }
+    }
+
+    updateAuditMailto();
+  }
+
+  function applyPreset(id) {
+    var preset = null;
+    for (var i = 0; i < api.PRESETS.length; i++) {
+      if (api.PRESETS[i].id === String(id)) {
+        preset = api.PRESETS[i];
+        break;
+      }
+    }
+    if (!preset) return;
+    brandInput.value = preset.brand;
+    priceInput.value = preset.price;
+    compareAtInput.value = preset.compareAt;
+    titleInput.value = preset.title;
+    var buttons = document.querySelectorAll('[data-preset]');
+    for (var j = 0; j < buttons.length; j++) {
+      var active = buttons[j].dataset.preset === preset.id;
+      buttons[j].classList.toggle('active', active);
+      buttons[j].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+    updateTitle();
+  }
+
+  function fallbackCopy(text) {
+    try {
+      cleanOutput.focus();
+      cleanOutput.select();
+      return document.execCommand('copy');
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copyCleanTitle() {
+    var text = cleanOutput.value;
+    var statusEl = byId('copy-status');
+    if (!text) {
+      statusEl.textContent = 'There is no clean title to copy yet.';
+      return;
+    }
+    function report(ok) {
+      statusEl.textContent = ok ? 'Copied clean title.' : 'Could not copy automatically. Select the text and copy it manually.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        report(true);
+      }, function () {
+        report(fallbackCopy(text));
+      });
+    } else {
+      report(fallbackCopy(text));
+    }
+  }
+
+  function downloadText(filename, text) {
+    var blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    setTimeout(function () {
+      if (anchor.parentNode) anchor.parentNode.removeChild(anchor);
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  function updateGtins() {
+    var res = api.checkGtins(gtinInput.value);
+    lastGtinResult = res;
+    clearNode(gtinTbody);
+
+    byId('gtin-total').textContent = String(res.processedCount);
+    byId('gtin-valid').textContent = String(res.summary.valid);
+    byId('gtin-issues').textContent = String(res.summary.issues);
+    byId('gtin-prefixes').textContent = String(res.summary.incompletePrefix);
+
+    var errEl = byId('gtin-error');
+    var statusEl = byId('gtin-status');
+    if (res.processedCount === 0) {
+      errEl.textContent = 'Paste at least one barcode to check, or load the synthetic demo barcodes.';
+      errEl.hidden = false;
+      statusEl.textContent = 'No barcodes checked yet.';
+      downloadGtinBtn.disabled = true;
+      updateAuditMailto();
+      return;
+    }
+
+    errEl.hidden = true;
+    errEl.textContent = '';
+    statusEl.textContent = 'Checked ' + res.processedCount + ' line' + (res.processedCount === 1 ? '' : 's') + ' locally in your browser.'
+      + (res.truncated
+        ? ' Only the first ' + res.limit + ' lines were processed; ' + (res.nonEmptyCount - res.processedCount) + ' extra non-empty lines were ignored.'
+        : '');
+
+    res.rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      tr.dataset.status = row.status;
+      tr.appendChild(make('td', 'cell-line', String(row.line)));
+
+      var rawTd = make('td', 'cell-raw', row.rawInput || '—');
+      tr.appendChild(rawTd);
+
+      var normTd = make('td', 'cell-mono', row.normalized || '—');
+      tr.appendChild(normTd);
+
+      tr.appendChild(make('td', '', row.format));
+
+      var statusTd = document.createElement('td');
+      var badge = make('span', 'status-badge status-' + row.status, STATUS_LABELS[row.status] || row.status);
+      badge.dataset.status = row.status;
+      statusTd.appendChild(badge);
+      tr.appendChild(statusTd);
+
+      tr.appendChild(make('td', 'cell-mono', row.expectedCheckDigit === '' ? '—' : row.expectedCheckDigit));
+      tr.appendChild(make('td', 'cell-action', row.suggestedAction));
+      gtinTbody.appendChild(tr);
+    });
+
+    downloadGtinBtn.disabled = false;
+    updateAuditMailto();
+  }
+
+  var titleFields = [titleInput, brandInput, priceInput, compareAtInput];
+  titleFields.forEach(function (field) {
+    field.addEventListener('input', updateTitle);
+    field.addEventListener('change', updateTitle);
+  });
+
+  var presetButtons = document.querySelectorAll('[data-preset]');
+  for (var p = 0; p < presetButtons.length; p++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        applyPreset(btn.dataset.preset);
+      });
+    })(presetButtons[p]);
+  }
+
+  byId('copy-clean-title').addEventListener('click', copyCleanTitle);
+
+  byId('apply-clean-title').addEventListener('click', function () {
+    if (!cleanOutput.value) return;
+    titleInput.value = cleanOutput.value;
+    updateTitle();
+    byId('copy-status').textContent = 'Applied clean title to Product Title.';
+    titleInput.focus();
+  });
+
+  gtinInput.addEventListener('input', updateGtins);
+  gtinInput.addEventListener('change', updateGtins);
+
+  byId('gtin-check').addEventListener('click', function () {
+    updateGtins();
+  });
+
+  byId('gtin-load-demo').addEventListener('click', function () {
+    gtinInput.value = api.GTIN_DEMO_INPUT;
+    updateGtins();
+  });
+
+  byId('gtin-clear').addEventListener('click', function () {
+    gtinInput.value = '';
+    updateGtins();
+  });
+
+  downloadGtinBtn.addEventListener('click', function () {
+    if (!lastGtinResult || !lastGtinResult.processedCount) return;
+    downloadText('catalogharbor-gtin-check.csv', api.buildGtinCsv(lastGtinResult.rows));
+  });
+
+  applyPreset('1');
+  gtinInput.value = api.GTIN_DEMO_INPUT;
+  updateGtins();
+})();
+
+</script>
+</body>
+</html>
