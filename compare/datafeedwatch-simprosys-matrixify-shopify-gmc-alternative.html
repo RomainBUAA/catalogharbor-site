@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CatalogHarbor vs DataFeedWatch, Simprosys &amp; Matrixify — Free Shopify GMC CSV Alternative</title>
+<meta name="description" content="Compare CatalogHarbor vs DataFeedWatch, Simprosys, and Matrixify for Shopify Google Merchant Center catalog cleanup. Audit unlimited CSV rows locally for $0 with zero Shopify OAuth.">
+<link rel="canonical" href="https://catalogharbor.romain-ai.com/compare/datafeedwatch-simprosys-matrixify-shopify-gmc-alternative.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CatalogHarbor vs DataFeedWatch, Simprosys &amp; Matrixify — Free Shopify GMC CSV Alternative">
+<meta property="og:description" content="Compare CatalogHarbor vs DataFeedWatch, Simprosys, and Matrixify for Shopify Google Merchant Center catalog cleanup. Audit unlimited CSV rows locally for $0 with zero Shopify OAuth.">
+<meta property="og:url" content="https://catalogharbor.romain-ai.com/compare/datafeedwatch-simprosys-matrixify-shopify-gmc-alternative.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CatalogHarbor vs DataFeedWatch, Simprosys &amp; Matrixify — Free Shopify GMC CSV Alternative">
+<meta name="twitter:description" content="Compare CatalogHarbor vs DataFeedWatch, Simprosys, and Matrixify for Shopify Google Merchant Center catalog cleanup. Audit unlimited CSV rows locally for $0 with zero Shopify OAuth.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+header.nav .brand{color:var(--text);text-decoration:none}
+.compare-hero{padding-bottom:24px}
+.disclosure{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 16px;margin:18px 0;color:var(--muted);font-size:14px}
+.disclosure strong{color:var(--text)}
+.table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:18px 0}
+.compare-table{width:100%;min-width:980px;border-collapse:collapse;text-align:left;font-size:13.5px}
+.compare-table caption{text-align:left;color:var(--muted);padding:12px 14px;font-size:13px}
+.compare-table th,.compare-table td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.compare-table thead th{color:var(--text);font-size:13px;border-top:0;background:#11141b}
+.compare-table tbody th{width:19%;font-weight:600;color:var(--text)}
+.compare-table td{color:var(--muted)}
+.compare-table td strong{color:var(--text);font-weight:600}
+.compare-table code{font-size:.88em}
+.decision-grid,.cta-grid,.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.decision-card,.cta-card,.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.decision-card h3,.cta-card h3{color:var(--text)}
+.decision-card p,.cta-card p,.faq-item p{color:var(--muted);margin:0;overflow-wrap:anywhere}
+.decision-card p + p,.cta-card p + p{margin-top:10px}
+.faq-item h3{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
+.estimator-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:18px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.panel h3{margin-bottom:12px}
+.field{margin-bottom:16px}
+.field label,.check-item{font-size:14px}
+.field > label{display:block;font-weight:600;margin-bottom:8px}
+.sku-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+input[type="number"]{width:130px;max-width:100%;background:#0c0e13;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
+input[type="range"]{flex:1 1 180px;min-width:0;width:100%;accent-color:var(--accent)}
+input[type="number"]:focus,input[type="range"]:focus,input[type="checkbox"]:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.field-hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+.check-list{display:grid;gap:10px;margin-top:6px}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#11141b;color:var(--text);cursor:pointer;min-width:0}
+.check-item input{margin:4px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+.check-item span{min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.result-card{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:18px;min-width:0}
+.result-eyebrow{color:var(--ok);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin:0 0 6px}
+.result-branch{display:inline-block;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;margin:0 0 12px}
+.result-card h3{font-size:21px;line-height:1.3;margin:0 0 10px;overflow-wrap:anywhere}
+.result-card p{overflow-wrap:anywhere}
+.result-card p:not(.result-eyebrow):not(.result-branch){color:var(--muted);margin:0 0 10px}
+.cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.cost-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.cost-label{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.3px;margin:0 0 6px;overflow-wrap:anywhere}
+.cost-value{font-size:24px;font-weight:700;line-height:1.2;margin:0 0 6px;overflow-wrap:anywhere}
+.cost-card .fine{margin:0;overflow-wrap:anywhere}
+.estimate-note{border-left:3px solid var(--ok);padding:8px 12px;color:var(--text);font-size:13.5px;background:rgba(46,204,113,.05);margin:14px 0 0;overflow-wrap:anywhere}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:10px;padding:10px 15px;font-weight:600;text-align:center;margin-top:12px}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.secondary{background:transparent;border-color:var(--line);color:var(--text)}
+.cta-card .btn{display:block}
+.mailto-box{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:18px;margin:18px 0;min-width:0}
+.mailto-box h3{margin-bottom:8px}
+.mailto-box p{color:var(--muted);overflow-wrap:anywhere}
+.section-note{color:var(--muted);font-size:14px}
+.related-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
+footer .related-links{justify-content:center}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  .estimator-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  h2{font-size:22px}
+  .panel,.result-card,.mailto-box,.decision-card,.cta-card,.faq-item{padding:15px}
+  .cost-value{font-size:21px}
+  .sku-row input[type="number"]{flex:1 1 100%;width:100%}
+  .btn{display:block;width:100%}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://catalogharbor.romain-ai.com/compare/datafeedwatch-simprosys-matrixify-shopify-gmc-alternative.html#webpage",
+      "url": "https://catalogharbor.romain-ai.com/compare/datafeedwatch-simprosys-matrixify-shopify-gmc-alternative.html",
+      "name": "CatalogHarbor vs DataFeedWatch, Simprosys & Matrixify — Free Shopify GMC CSV Alternative",
+      "description": "Compare CatalogHarbor vs DataFeedWatch, Simprosys, and Matrixify for Shopify Google Merchant Center catalog cleanup. Audit unlimited CSV rows locally for $0 with zero Shopify OAuth.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://catalogharbor.romain-ai.com/compare/datafeedwatch-simprosys-matrixify-shopify-gmc-alternative.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I fix Shopify Google Merchant Center CSV errors without installing an OAuth app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CatalogHarbor's free browser-local tools let you check a Shopify Products CSV export for titles over 150 characters, 70-character preview cutoffs, ALL CAPS titles, promotional words, invalid compare-at prices and bad GS1 GTIN check digits without Shopify Admin OAuth. The CSV is read in your browser and never uploaded. The tools export inspectable fix reports; they do not guarantee Merchant Center approval or write to your Shopify store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does CatalogHarbor compare to Simprosys Google Shopping Feed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simprosys is a Shopify app for ongoing multi-channel feed sync to Google, Bing, Meta and Pinterest, with reference pricing from $4.99 to $26.99 per month depending on parent-product count after a 21-day free trial. CatalogHarbor's free browser-local tools are not a feed sync app: they audit and help clean the source Shopify CSV for Google Merchant Center data issues at $0 with no OAuth. You can use CatalogHarbor first to clean the catalog, then choose Simprosys if you need live sync."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I pay for DataFeedWatch instead of using free CSV checks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pay for DataFeedWatch when you need advanced rule layers across multiple stores, marketplaces or agencies, rather than a one-off source CSV audit. Its public reference pricing is Shop $64/mo, Merchant $84/mo, Agency $239/mo and Enterprise custom. CatalogHarbor's $0 browser-local CSV checks remain useful before or alongside DataFeedWatch to find source title, compare-at price and GTIN check-digit problems."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why isn't Matrixify alone a Google Merchant Center disapproval checker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Matrixify is a general-purpose Shopify import, export and migration app for products, orders, customers and metafields, with a free Demo capped at 10 items per job and paid plans from $20/mo to $200/mo. It does not include a built-in Google Merchant Center rule audit for titles, compare-at prices or GS1 GTIN check digits. Use CatalogHarbor's free browser-local tools to audit the CSV first, and use Matrixify if you also need migration or broader bulk store edits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will CatalogHarbor ever generate fake GTINs or upload my Shopify CSV to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The free CSV checker and title/GTIN checker run in your browser with no upload, no third-party analytics scripts and no network calls while you check data. The tools never invent or assign GTINs: they validate the GS1 Mod-10 check digit and flag problem rows so you can correct them from genuine manufacturer identifiers or follow Google's identifier guidance. Uploading data to the optional paid Shopify app only happens if you separately choose to install it and grant access."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">CatalogHarbor</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/tools/shopify-gmc-csv-checker.html">CSV Checker</a>
+    <a href="/tools/google-shopping-title-gtin-checker.html">Title &amp; GTIN Checker</a>
+    <a href="#comparison">Comparison</a>
+    <a href="#estimator">Cost Estimator</a>
+    <a href="#faq">FAQ</a>
+    <a href="/privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero compare-hero">
+    <p class="example-label">Independent comparison · December 2026 public pricing</p>
+    <h1>CatalogHarbor vs DataFeedWatch, Simprosys &amp; Matrixify</h1>
+    <p class="sub">A free Shopify Google Merchant Center CSV alternative for catalog audits before you grant Shopify Admin OAuth. Compare four tools by price, workflow, privacy and fit, then estimate a reference annual cost.</p>
+    <div class="disclosure" id="disclosure-top">
+      <strong>Accuracy &amp; Independence Disclosure:</strong> Public reference pricing in this comparison was verified in December 2026. Vendor plans, limits and prices may change at any time; always confirm details on each vendor's official Shopify App Store listing or pricing page. Shopify, Google Merchant Center, DataFeedWatch, Simprosys and Matrixify are trademarks of their respective owners. CatalogHarbor is an independent tool and is not affiliated with, sponsored by, or endorsed by any of these vendors.
+    </div>
+  </section>
+
+  <section id="comparison" aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading">Objective four-tool comparison</h2>
+    <p class="section-note">Every cell below compares the publicly described workflow and December 2026 reference pricing. Strengths of each paid platform are included; CatalogHarbor is intentionally not a feed sync app.</p>
+    <div class="table-wrap" role="region" aria-label="Four-tool comparison table" tabindex="0">
+      <table class="compare-table">
+        <caption>Reference comparison. Swipe or scroll horizontally on a narrow screen.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Workflow / Feature</th>
+            <th scope="col">CatalogHarbor</th>
+            <th scope="col">Simprosys Google Shopping Feed</th>
+            <th scope="col">DataFeedWatch</th>
+            <th scope="col">Matrixify</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Public Reference Pricing (Dec 2026)</th>
+            <td><strong>$0</strong> free browser-local tools (unlimited CSV rows, zero signup) + <strong>$0</strong> free public-catalog sample audit; optional Starter Repair pilot <strong>$29/mo</strong></td>
+            <td>21-day free trial; <strong>$4.99/mo</strong> (0–500 products), <strong>$8.99/mo</strong> (501–1,000), <strong>$13.99/mo</strong> (1,001–5,000), <strong>$17.99/mo</strong> (5,001–10,000), <strong>$26.99/mo</strong> (10,001–25,000) <em>(parent products, not variants)</em></td>
+            <td>Shop <strong>$64/mo</strong>, Merchant <strong>$84/mo</strong>, Agency <strong>$239/mo</strong>, Enterprise custom <em>(extra SKU tiers/managed services separate)</em></td>
+            <td>Free Demo (capped at 10 items per job); Basic <strong>$20/mo</strong>, Big <strong>$50/mo</strong>, Enterprise <strong>$200/mo</strong> <em>(billed every 30 days)</em></td>
+          </tr>
+          <tr>
+            <th scope="row">Shopify Admin OAuth / App Install Required</th>
+            <td><strong>No</strong> — works 100% locally on your Shopify Products CSV export (zero OAuth, zero upload)</td>
+            <td><strong>Yes</strong> — Shopify app install + Merchant Center API link</td>
+            <td><strong>Yes</strong> — Shopify app install / store feed sync</td>
+            <td><strong>Yes</strong> — Shopify app install for store import/export jobs</td>
+          </tr>
+          <tr>
+            <th scope="row">GMC Disapproval Rule Audit (Titles, Fake Compare-at, GS1 GTIN Mod-10)</th>
+            <td><strong>Built-in ($0 free tools)</strong> — checks 150-char/70-char titles, ALL CAPS, promo words, compare-at &lt;= price, and official GS1 Mod-10 GTIN check digits</td>
+            <td><strong>Partial</strong> — focuses on channel submission, attribute mapping &amp; tracking rather than raw CSV pre-import auditing</td>
+            <td><strong>Yes</strong> — feed completeness &amp; rule-based optimization layer before channel submission</td>
+            <td><strong>No</strong> — general-purpose bulk data import/export &amp; migration tool (you must build your own spreadsheet rules)</td>
+          </tr>
+          <tr>
+            <th scope="row">Live Multi-Channel Feed Sync (Google, Bing, Meta, Pinterest)</th>
+            <td><strong>No</strong> — intentionally focused on pre-sync catalog hygiene &amp; non-destructive CSV cleanup</td>
+            <td><strong>Yes</strong> — direct multi-channel feed sync + GA4/Consent Mode V2 support</td>
+            <td><strong>Yes</strong> — advanced multi-channel rule engine across 2,000+ channels</td>
+            <td><strong>No</strong> — Shopify catalog/order/customer migration &amp; scheduled sheet jobs</td>
+          </tr>
+          <tr>
+            <th scope="row">Non-Destructive Patch CSV + Rollback Philosophy</th>
+            <td><strong>Yes</strong> — exports reviewable patch CSVs (<code>compare_at_price</code> fix / GTIN report) and never fabricates fake GTINs</td>
+            <td><strong>Feed-level overrides</strong> — adjusts submitted feed fields in app</td>
+            <td><strong>Feed-level rules</strong> — transforms outgoing channel feeds without rewriting Shopify CSVs directly</td>
+            <td><strong>Direct store bulk write</strong> — overwrites Shopify fields directly on import (always requires your own backup)</td>
+          </tr>
+          <tr>
+            <th scope="row">Data Privacy &amp; Browser Footprint</th>
+            <td><strong>100% browser-local tools</strong> — zero server upload, zero third-party ad/analytics scripts</td>
+            <td><strong>Cloud SaaS app</strong> — hosted sync via Shopify API</td>
+            <td><strong>Cloud SaaS platform</strong> — hosted feed processing</td>
+            <td><strong>Cloud SaaS app</strong> — hosted Shopify job runner</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="decision-guide" aria-labelledby="decision-heading">
+    <h2 id="decision-heading">When to Choose Which</h2>
+    <div class="decision-grid">
+      <article class="decision-card">
+        <h3>Choose Simprosys</h3>
+        <p>if you need an affordable, set-and-forget Shopify app (<strong>$4.99–$26.99/mo</strong>) to sync products to Google Shopping, Bing, Meta, and Pinterest via API.</p>
+      </article>
+      <article class="decision-card">
+        <h3>Choose DataFeedWatch</h3>
+        <p>if you run complex multi-channel ad rules across marketplaces/agencies and have budget for a <strong>$64–$239+/mo</strong> rule engine.</p>
+      </article>
+      <article class="decision-card">
+        <h3>Choose Matrixify</h3>
+        <p>if you are migrating stores or bulk-editing orders, customers, metafields, and catalogs directly inside Shopify (<strong>$20–$200/mo</strong>).</p>
+      </article>
+      <article class="decision-card">
+        <h3>Choose CatalogHarbor</h3>
+        <p>if you want to audit and clean Shopify Google Merchant Center CSV errors (fake compare-at prices, promo-heavy titles, bad GS1 GTIN check digits) <strong>for $0 right now in your browser without granting Shopify Admin OAuth</strong>—and optionally add <strong>$29/mo</strong> Starter Repair only when you want recurring storewide cleanup diffs.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="estimator" aria-labelledby="estimator-heading">
+    <h2 id="estimator-heading">Workflow Fit &amp; Annual Cost Estimator</h2>
+    <p class="section-note">Zero-backend, deterministic estimator. Adjust the inputs and the recommendation and reference annual costs update locally in your browser; nothing is sent anywhere.</p>
+    <div class="estimator-grid">
+      <div class="panel">
+        <h3>Your workflow</h3>
+        <div class="field">
+          <label for="sku-number">Published Shopify Products (parent SKUs)</label>
+          <div class="sku-row">
+            <input id="sku-number" type="number" min="10" max="25000" step="1" value="1200" inputmode="numeric">
+            <input id="sku-range" type="range" min="10" max="25000" step="1" value="1200" aria-label="Published Shopify products parent SKU slider">
+          </div>
+          <p class="field-hint">Range 10–25,000 parent products. Simprosys tiers count parent products, not variants.</p>
+        </div>
+        <div class="check-list">
+          <label class="check-item" for="flag-live-sync">
+            <input id="flag-live-sync" type="checkbox">
+            <span>Need live ongoing multi-channel feed sync (Google + Meta/Bing)?</span>
+          </label>
+          <label class="check-item" for="flag-agency">
+            <input id="flag-agency" type="checkbox">
+            <span>Need agency/enterprise custom rule layers across multiple stores or marketplaces?</span>
+          </label>
+          <label class="check-item" for="flag-migration">
+            <input id="flag-migration" type="checkbox">
+            <span>Need full store migration or non-GMC bulk writes (orders, customers, metafields)?</span>
+          </label>
+          <label class="check-item" for="flag-prefer-local">
+            <input id="flag-prefer-local" type="checkbox" checked>
+            <span>Prefer zero-OAuth local CSV audit for GMC disapprovals before installing another paid app</span>
+          </label>
+        </div>
+      </div>
+      <div class="result-card" id="estimator-result" aria-live="polite" data-branch="catalogharbor">
+        <p class="result-eyebrow">Deterministic recommendation</p>
+        <p class="result-branch" id="result-branch">Recommended path</p>
+        <h3 id="result-title">Start with CatalogHarbor Free Browser Tools — $0/yr</h3>
+        <p id="result-why"></p>
+        <p id="result-detail"></p>
+        <p class="fine" id="result-preference"></p>
+        <p class="fine" id="result-skus"></p>
+      </div>
+    </div>
+
+    <h3>Reference annual cost breakdown</h3>
+    <div class="cost-grid">
+      <div class="cost-card">
+        <p class="cost-label">CatalogHarbor</p>
+        <p class="cost-value" id="cost-catalogharbor-value">$0/yr</p>
+        <p class="fine" id="cost-catalogharbor-note">Free browser-local tools; optional Starter Repair pilot $29/mo ($348/yr).</p>
+      </div>
+      <div class="cost-card">
+        <p class="cost-label">Simprosys Google Shopping Feed</p>
+        <p class="cost-value" id="cost-simprosys-value">$167.88/yr</p>
+        <p class="fine" id="cost-simprosys-tier">$13.99/mo · 1,001–5,000 parent products (21-day free trial).</p>
+      </div>
+      <div class="cost-card">
+        <p class="cost-label">DataFeedWatch</p>
+        <p class="cost-value" id="cost-datafeedwatch-value">$768/yr</p>
+        <p class="fine" id="cost-datafeedwatch-tier"></p>
+      </div>
+      <div class="cost-card">
+        <p class="cost-label">Matrixify</p>
+        <p class="cost-value" id="cost-matrixify-value">$240/yr</p>
+        <p class="fine" id="cost-matrixify-tier">$20/mo · Basic for up to 5,000 products (free Demo capped at 10 items per job).</p>
+      </div>
+    </div>
+    <p class="estimate-note" id="illustrative-note">Illustrative annual estimate using Dec 2026 public monthly rates × 12 (excludes vendor annual discounts, add-ons, or taxes).</p>
+  </section>
+
+  <section id="tools-cta" aria-labelledby="tools-cta-heading">
+    <h2 id="tools-cta-heading">Start free: audit your Shopify GMC CSV without OAuth</h2>
+    <div class="cta-grid">
+      <article class="cta-card">
+        <h3>Free Shopify GMC CSV Checker</h3>
+        <p>Drag in a full Shopify Products export CSV and check six Google Merchant Center disapproval issue types locally, then export a non-destructive fix CSV. Unlimited rows, no signup, no upload.</p>
+        <a class="btn" href="/tools/shopify-gmc-csv-checker.html">Open the free CSV Checker</a>
+      </article>
+      <article class="cta-card">
+        <h3>Free Google Shopping Title &amp; GTIN Checker</h3>
+        <p>Preview a product title at the 70-character mobile cutoff, catch 150-character overruns, promo text and fake compare-at prices, and validate GS1 Mod-10 GTIN-8/12/13/14 barcodes locally.</p>
+        <a class="btn" href="/tools/google-shopping-title-gtin-checker.html">Open the free Title &amp; GTIN Checker</a>
+      </article>
+    </div>
+    <div class="mailto-box">
+      <h3>Prefer a free offline public-catalog sample audit first?</h3>
+      <p>Email us with your public Shopify store domain. We will prepare a free offline public catalog audit report and a non-destructive fix CSV sample with zero Shopify OAuth and no Merchant Center access. If you later want monthly automated cleanup diffs, the optional Starter Repair pilot is $29/mo.</p>
+      <p><a class="btn secondary" id="audit-cta" href="mailto:tanlun678@gmail.com?subject=Free%20CatalogHarbor%20Public%20Catalog%20GMC%20Audit&amp;body=Please%20reply%20with%20your%20public%20Shopify%20store%20domain%20so%20we%20can%20prepare%20a%20free%20offline%20public%20catalog%20audit%20and%20a%20non-destructive%20fix%20CSV%20sample.%20No%20Shopify%20OAuth%20or%20Merchant%20Center%20access%20is%20required.">Request a free offline public-catalog audit</a></p>
+      <p class="fine">This is a plain mailto link with a fixed anonymous template. It never inserts any user input, CSV rows, product titles, SKUs or store data.</p>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <div class="faq-grid">
+      <article class="faq-item">
+        <h3 data-faq-question="0">Can I fix Shopify Google Merchant Center CSV errors without installing an OAuth app?</h3>
+        <p data-faq-answer="0">Yes. CatalogHarbor's free browser-local tools let you check a Shopify Products CSV export for titles over 150 characters, 70-character preview cutoffs, ALL CAPS titles, promotional words, invalid compare-at prices and bad GS1 GTIN check digits without Shopify Admin OAuth. The CSV is read in your browser and never uploaded. The tools export inspectable fix reports; they do not guarantee Merchant Center approval or write to your Shopify store.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-faq-question="1">How does CatalogHarbor compare to Simprosys Google Shopping Feed?</h3>
+        <p data-faq-answer="1">Simprosys is a Shopify app for ongoing multi-channel feed sync to Google, Bing, Meta and Pinterest, with reference pricing from $4.99 to $26.99 per month depending on parent-product count after a 21-day free trial. CatalogHarbor's free browser-local tools are not a feed sync app: they audit and help clean the source Shopify CSV for Google Merchant Center data issues at $0 with no OAuth. You can use CatalogHarbor first to clean the catalog, then choose Simprosys if you need live sync.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-faq-question="2">When should I pay for DataFeedWatch instead of using free CSV checks?</h3>
+        <p data-faq-answer="2">Pay for DataFeedWatch when you need advanced rule layers across multiple stores, marketplaces or agencies, rather than a one-off source CSV audit. Its public reference pricing is Shop $64/mo, Merchant $84/mo, Agency $239/mo and Enterprise custom. CatalogHarbor's $0 browser-local CSV checks remain useful before or alongside DataFeedWatch to find source title, compare-at price and GTIN check-digit problems.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-faq-question="3">Why isn't Matrixify alone a Google Merchant Center disapproval checker?</h3>
+        <p data-faq-answer="3">Matrixify is a general-purpose Shopify import, export and migration app for products, orders, customers and metafields, with a free Demo capped at 10 items per job and paid plans from $20/mo to $200/mo. It does not include a built-in Google Merchant Center rule audit for titles, compare-at prices or GS1 GTIN check digits. Use CatalogHarbor's free browser-local tools to audit the CSV first, and use Matrixify if you also need migration or broader bulk store edits.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-faq-question="4">Will CatalogHarbor ever generate fake GTINs or upload my Shopify CSV to a server?</h3>
+        <p data-faq-answer="4">No. The free CSV checker and title/GTIN checker run in your browser with no upload, no third-party analytics scripts and no network calls while you check data. The tools never invent or assign GTINs: they validate the GS1 Mod-10 check digit and flag problem rows so you can correct them from genuine manufacturer identifiers or follow Google's identifier guidance. Uploading data to the optional paid Shopify app only happens if you separately choose to install it and grant access.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="disclosure" id="disclosure-bottom">
+    <strong>Accuracy &amp; Independence Disclosure:</strong> Public reference pricing in this comparison was verified in December 2026. Vendor plans, limits and prices may change at any time; always confirm details on each vendor's official Shopify App Store listing or pricing page. Shopify, Google Merchant Center, DataFeedWatch, Simprosys and Matrixify are trademarks of their respective owners. CatalogHarbor is an independent tool and is not affiliated with, sponsored by, or endorsed by any of these vendors.
+  </div>
+
+  <section id="more-links" aria-labelledby="more-links-heading">
+    <h2 id="more-links-heading">More CatalogHarbor GMC tools &amp; guides</h2>
+    <div class="related-links">
+      <a href="/">CatalogHarbor home</a>
+      <a href="/tools/shopify-gmc-csv-checker.html">Free Shopify GMC CSV Checker</a>
+      <a href="/tools/google-shopping-title-gtin-checker.html">Google Shopping Title &amp; GTIN Checker</a>
+      <a href="/guides/shopify-google-merchant-center-feed-fixes.html">Shopify Google Merchant Center feed fixes</a>
+      <a href="/guides/shopify-compare-at-price-gmc-sale-price-fixes.html">Shopify compare-at price and sale price fixes</a>
+      <a href="/guides/shopify-missing-gtin-barcode-gmc-fix.html">Fix missing Shopify GTINs and barcodes</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="related-links" aria-label="Related tools and guides">
+    <a href="/">CatalogHarbor home</a>
+    <a href="/tools/shopify-gmc-csv-checker.html">Free GMC CSV Checker</a>
+    <a href="/tools/google-shopping-title-gtin-checker.html">Title &amp; GTIN Checker</a>
+    <a href="/guides/shopify-google-merchant-center-feed-fixes.html">GMC feed fixes guide</a>
+    <a href="/guides/shopify-compare-at-price-gmc-sale-price-fixes.html">Compare-at price guide</a>
+    <a href="/guides/shopify-missing-gtin-barcode-gmc-fix.html">Missing GTIN &amp; barcode guide</a>
+  </nav>
+  <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  <p class="fine">Shopify, Google Merchant Center, DataFeedWatch, Simprosys and Matrixify are trademarks of their respective owners. CatalogHarbor is not affiliated with, sponsored by, or endorsed by these vendors. Prices shown are December 2026 public reference rates and may change.</p>
+</footer>
+
+<script>
+(function (global) {
+  'use strict';
+
+  var MIN_SKUS = 10;
+  var MAX_SKUS = 25000;
+  var DEFAULT_SKUS = 1200;
+  var MATRIXIFY_BASIC_MAX = 5000;
+
+  var SIMPROSYS_TIERS = [
+    { min: 0, max: 500, monthly: 4.99, annual: 59.88, label: '0–500 parent products' },
+    { min: 501, max: 1000, monthly: 8.99, annual: 107.88, label: '501–1,000 parent products' },
+    { min: 1001, max: 5000, monthly: 13.99, annual: 167.88, label: '1,001–5,000 parent products' },
+    { min: 5001, max: 10000, monthly: 17.99, annual: 215.88, label: '5,001–10,000 parent products' },
+    { min: 10001, max: 25000, monthly: 26.99, annual: 323.88, label: '10,001–25,000 parent products' }
+  ];
+
+  var DATAFEEDWATCH = {
+    shop: { name: 'Shop', monthly: 64, annual: 768 },
+    merchant: { name: 'Merchant', monthly: 84, annual: 1008 },
+    agency: { name: 'Agency', monthly: 239, annual: 2868 },
+    enterprise: { name: 'Enterprise', monthly: null, annual: null }
+  };
+
+  var MATRIXIFY = {
+    basic: { name: 'Basic', monthly: 20, annual: 240, maxProducts: 5000 },
+    big: { name: 'Big', monthly: 50, annual: 600, maxProducts: 10000 },
+    enterprise: { name: 'Enterprise', monthly: 200, annual: 2400, maxProducts: null },
+    demoItemCap: 10
+  };
+
+  var CATALOGHARBOR = {
+    freeMonthly: 0,
+    freeAnnual: 0,
+    starterMonthly: 29,
+    starterAnnual: 348
+  };
+
+  function clampSkus(raw) {
+    if (raw === null || typeof raw === 'undefined') return DEFAULT_SKUS;
+    if (typeof raw === 'string' && raw.trim() === '') return DEFAULT_SKUS;
+    var n = Number(raw);
+    if (!isFinite(n) || isNaN(n)) return DEFAULT_SKUS;
+    n = Math.floor(n);
+    if (n < MIN_SKUS) return MIN_SKUS;
+    if (n > MAX_SKUS) return MAX_SKUS;
+    return n;
+  }
+
+  function formatMoney(value) {
+    if (value === null || value === undefined) return 'custom';
+    var n = Number(value);
+    if (!isFinite(n)) return 'custom';
+    var fixed = (Math.round(n * 100) / 100).toFixed(2);
+    var parts = fixed.split('.');
+    var whole = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parts[1] === '00') return '$' + whole;
+    return '$' + whole + '.' + parts[1];
+  }
+
+  function simprosysTier(skus) {
+    var n = clampSkus(skus);
+    for (var i = 0; i < SIMPROSYS_TIERS.length; i++) {
+      if (n <= SIMPROSYS_TIERS[i].max) return SIMPROSYS_TIERS[i];
+    }
+    return SIMPROSYS_TIERS[SIMPROSYS_TIERS.length - 1];
+  }
+
+  function matrixifyTier(skus) {
+    var n = clampSkus(skus);
+    return n <= MATRIXIFY_BASIC_MAX ? MATRIXIFY.basic : MATRIXIFY.big;
+  }
+
+  function dataFeedWatchReference(agencyNeeded) {
+    return agencyNeeded ? DATAFEEDWATCH.agency : DATAFEEDWATCH.shop;
+  }
+
+  function estimate(rawSkus, rawFlags) {
+    var skus = clampSkus(rawSkus);
+    var flags = rawFlags || {};
+    var liveSync = !!flags.liveSync;
+    var agency = !!flags.agency;
+    var migration = !!flags.migration;
+    var preferLocal = !!flags.preferLocal;
+
+    var sim = simprosysTier(skus);
+    var mat = matrixifyTier(skus);
+    var dfwRef = dataFeedWatchReference(agency);
+
+    var key;
+    var title;
+    var why;
+    var detail;
+
+    if (agency) {
+      key = 'datafeedwatch';
+      title = 'Choose DataFeedWatch';
+      why = 'You need agency or enterprise custom rule layers across multiple stores or marketplaces. DataFeedWatch is built for complex multi-channel feed rules; public reference pricing is Shop $64/mo (' + formatMoney(DATAFEEDWATCH.shop.annual) + '/yr), Merchant $84/mo (' + formatMoney(DATAFEEDWATCH.merchant.annual) + '/yr), Agency $239/mo (' + formatMoney(DATAFEEDWATCH.agency.annual) + '/yr) and Enterprise custom.';
+      detail = 'You can still use CatalogHarbor\'s $0 browser-local CSV checker first to clean source titles, compare-at prices and GTIN check digits before those rules run.';
+    } else if (migration) {
+      key = 'matrixify';
+      title = 'Choose Matrixify';
+      why = 'You need full store migration or non-GMC bulk writes to orders, customers, metafields or catalogs inside Shopify. Matrixify is the direct store import/export tool; reference pricing is Basic $20/mo (' + formatMoney(MATRIXIFY.basic.annual) + '/yr) up to 5,000 products or Big $50/mo (' + formatMoney(MATRIXIFY.big.annual) + '/yr) above 5,000 products. The Free Demo is capped at ' + MATRIXIFY.demoItemCap + ' items per job.';
+      detail = 'Matrixify does not include a built-in Google Merchant Center disapproval audit, so pair it with CatalogHarbor\'s free $0 CSV check first to catch title, compare-at price and GTIN issues.';
+    } else if (liveSync) {
+      key = 'simprosys';
+      title = 'Choose Simprosys Google Shopping Feed';
+      why = 'You need live ongoing multi-channel feed sync from Shopify to Google, Bing, Meta and Pinterest. For ' + sim.label + ', Simprosys reference pricing is ' + formatMoney(sim.monthly) + '/mo (' + formatMoney(sim.annual) + '/yr) after a 21-day free trial.';
+      detail = 'Start with CatalogHarbor\'s $0 browser-local CSV audit to clean the source catalog before syncing, so dirty titles, compare-at prices and invalid GTINs are not pushed to channels.';
+    } else {
+      key = 'catalogharbor';
+      title = 'Start with CatalogHarbor Free Browser Tools — $0/yr';
+      why = 'You do not need live multi-channel sync, agency rule layers or full store migration. Audit and clean Shopify Google Merchant Center CSV issues for $0 right now in your browser with no Shopify Admin OAuth. Optional Starter Repair is $29/mo (' + formatMoney(CATALOGHARBOR.starterAnnual) + '/yr) only if you want recurring storewide cleanup diffs.';
+      detail = 'Reference annual difference vs DataFeedWatch Shop (' + formatMoney(DATAFEEDWATCH.shop.annual) + '/yr): ' + formatMoney(DATAFEEDWATCH.shop.annual) + '. Reference annual difference vs Matrixify Basic ($240/yr) or Big ($600/yr): $240–$600.';
+    }
+
+    var preferenceNote = preferLocal
+      ? 'Your selected preference: run the zero-OAuth local CSV audit before installing another paid app.'
+      : 'Local-first option: the browser-local CatalogHarbor tools remain available at $0 even if you add a paid app later.';
+
+    return {
+      skus: skus,
+      flags: { liveSync: liveSync, agency: agency, migration: migration, preferLocal: preferLocal },
+      simprosys: { tier: sim.label, monthly: sim.monthly, annual: sim.annual },
+      datafeedwatch: {
+        referenceTier: dfwRef.name,
+        referenceMonthly: dfwRef.monthly,
+        referenceAnnual: dfwRef.annual,
+        shop: DATAFEEDWATCH.shop,
+        merchant: DATAFEEDWATCH.merchant,
+        agency: DATAFEEDWATCH.agency,
+        enterprise: DATAFEEDWATCH.enterprise
+      },
+      matrixify: {
+        tier: mat.name,
+        monthly: mat.monthly,
+        annual: mat.annual,
+        demoItemCap: MATRIXIFY.demoItemCap
+      },
+      catalogharbor: {
+        freeMonthly: CATALOGHARBOR.freeMonthly,
+        freeAnnual: CATALOGHARBOR.freeAnnual,
+        starterMonthly: CATALOGHARBOR.starterMonthly,
+        starterAnnual: CATALOGHARBOR.starterAnnual
+      },
+      recommendation: {
+        key: key,
+        title: title,
+        why: why,
+        detail: detail,
+        preferenceNote: preferenceNote
+      }
+    };
+  }
+
+  global.CH_COMPARE = {
+    MIN_SKUS: MIN_SKUS,
+    MAX_SKUS: MAX_SKUS,
+    DEFAULT_SKUS: DEFAULT_SKUS,
+    MATRIXIFY_BASIC_MAX: MATRIXIFY_BASIC_MAX,
+    SIMPROSYS_TIERS: SIMPROSYS_TIERS,
+    DATAFEEDWATCH: DATAFEEDWATCH,
+    MATRIXIFY: MATRIXIFY,
+    CATALOGHARBOR: CATALOGHARBOR,
+    clampSkus: clampSkus,
+    formatMoney: formatMoney,
+    simprosysTier: simprosysTier,
+    matrixifyTier: matrixifyTier,
+    dataFeedWatchReference: dataFeedWatchReference,
+    estimate: estimate
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+(function () {
+  'use strict';
+
+  var API = window.CH_COMPARE;
+  if (!API) return;
+
+  var numberInput = document.getElementById('sku-number');
+  var rangeInput = document.getElementById('sku-range');
+  var liveSyncInput = document.getElementById('flag-live-sync');
+  var agencyInput = document.getElementById('flag-agency');
+  var migrationInput = document.getElementById('flag-migration');
+  var preferLocalInput = document.getElementById('flag-prefer-local');
+
+  var resultCard = document.getElementById('estimator-result');
+  var resultBranch = document.getElementById('result-branch');
+  var resultTitle = document.getElementById('result-title');
+  var resultWhy = document.getElementById('result-why');
+  var resultDetail = document.getElementById('result-detail');
+  var resultPreference = document.getElementById('result-preference');
+  var resultSkus = document.getElementById('result-skus');
+
+  var costCatalogValue = document.getElementById('cost-catalogharbor-value');
+  var costCatalogNote = document.getElementById('cost-catalogharbor-note');
+  var costSimValue = document.getElementById('cost-simprosys-value');
+  var costSimTier = document.getElementById('cost-simprosys-tier');
+  var costDfwValue = document.getElementById('cost-datafeedwatch-value');
+  var costDfwTier = document.getElementById('cost-datafeedwatch-tier');
+  var costMatValue = document.getElementById('cost-matrixify-value');
+  var costMatTier = document.getElementById('cost-matrixify-tier');
+
+  function getFlags() {
+    return {
+      liveSync: liveSyncInput.checked,
+      agency: agencyInput.checked,
+      migration: migrationInput.checked,
+      preferLocal: preferLocalInput.checked
+    };
+  }
+
+  function render() {
+    var skus = API.clampSkus(numberInput.value);
+    numberInput.value = String(skus);
+    rangeInput.value = String(skus);
+    var est = API.estimate(skus, getFlags());
+
+    resultCard.dataset.branch = est.recommendation.key;
+    resultBranch.textContent = 'Recommended path: ' + est.recommendation.key;
+    resultTitle.textContent = est.recommendation.title;
+    resultWhy.textContent = est.recommendation.why;
+    resultDetail.textContent = est.recommendation.detail;
+    resultPreference.textContent = est.recommendation.preferenceNote;
+    resultSkus.textContent = 'Estimating for ' + est.skus.toLocaleString('en-US') + ' published parent product' + (est.skus === 1 ? '' : 's') + ' (parent SKUs, not variants).';
+
+    costCatalogValue.textContent = API.formatMoney(est.catalogharbor.freeAnnual) + '/yr';
+    costCatalogNote.textContent = 'Free browser-local tools; optional Starter Repair pilot ' + API.formatMoney(est.catalogharbor.starterMonthly) + '/mo (' + API.formatMoney(est.catalogharbor.starterAnnual) + '/yr).';
+
+    costSimValue.textContent = API.formatMoney(est.simprosys.annual) + '/yr';
+    costSimTier.textContent = API.formatMoney(est.simprosys.monthly) + '/mo · ' + est.simprosys.tier + ' (21-day free trial).';
+
+    costDfwValue.textContent = API.formatMoney(est.datafeedwatch.referenceAnnual) + '/yr';
+    if (est.flags.agency) {
+      costDfwTier.textContent = 'Agency reference ' + API.formatMoney(est.datafeedwatch.agency.monthly) + '/mo (' + API.formatMoney(est.datafeedwatch.agency.annual) + '/yr). Merchant ' + API.formatMoney(est.datafeedwatch.merchant.monthly) + '/mo (' + API.formatMoney(est.datafeedwatch.merchant.annual) + '/yr); Shop base ' + API.formatMoney(est.datafeedwatch.shop.monthly) + '/mo (' + API.formatMoney(est.datafeedwatch.shop.annual) + '/yr).';
+    } else {
+      costDfwTier.textContent = 'Shop reference ' + API.formatMoney(est.datafeedwatch.shop.monthly) + '/mo (' + API.formatMoney(est.datafeedwatch.shop.annual) + '/yr). Merchant ' + API.formatMoney(est.datafeedwatch.merchant.monthly) + '/mo (' + API.formatMoney(est.datafeedwatch.merchant.annual) + '/yr); Agency ' + API.formatMoney(est.datafeedwatch.agency.monthly) + '/mo (' + API.formatMoney(est.datafeedwatch.agency.annual) + '/yr).';
+    }
+
+    costMatValue.textContent = API.formatMoney(est.matrixify.annual) + '/yr';
+    costMatTier.textContent = API.formatMoney(est.matrixify.monthly) + '/mo · ' + est.matrixify.tier + (est.matrixify.tier === 'Basic' ? ' for up to 5,000 products' : ' for more than 5,000 products') + ' (free Demo capped at ' + est.matrixify.demoItemCap + ' items per job).';
+  }
+
+  function onNumberInput() {
+    var value = Number(numberInput.value);
+    if (!isFinite(value) || isNaN(value)) return;
+    value = Math.floor(value);
+    if (value < API.MIN_SKUS) value = API.MIN_SKUS;
+    if (value > API.MAX_SKUS) value = API.MAX_SKUS;
+    rangeInput.value = String(value);
+    render();
+  }
+
+  function onRangeInput() {
+    numberInput.value = rangeInput.value;
+    render();
+  }
+
+  numberInput.addEventListener('input', onNumberInput);
+  numberInput.addEventListener('change', render);
+  rangeInput.addEventListener('input', onRangeInput);
+  [liveSyncInput, agencyInput, migrationInput, preferLocalInput].forEach(function (input) {
+    input.addEventListener('change', render);
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>
